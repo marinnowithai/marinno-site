@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxos dos instrumentos de inovação · AINTEC/UEL</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* AINTEC-FLUXOS:START */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+#aintec-fluxos{--g:#0B6B3A;--gd:#062A1A;--gm:#0E4A2C;--ac:#2BB389;--mint:#EEF7F1;--bg:#fff;--ink:#14201A;--mut:#66736C;--line:#E2E8E4;--card:#fff;--par:#F3F6FB;--doc:#FBF7EF;--uel:#F0F7F2;--parb:#4A6FA5;--docb:#A87A2A;--uelb:#0B6B3A;--serif:'Manrope','Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;max-width:1240px;margin:0 auto}
+:root[data-theme=dark] #aintec-fluxos{--bg:#0c1712;--ink:#e6efe9;--mut:#9fb0a6;--line:#2a3a31;--card:#13221a;--par:#13203a;--doc:#2a2110;--uel:#0f2a1b;--mint:#123323;--parb:#7ea6e6;--docb:#e0ad5a;--uelb:#4cd08f}
+#aintec-fluxos *{box-sizing:border-box;min-width:0}
+#aintec-fluxos button{font:inherit;color:inherit;cursor:pointer}
+#aintec-fluxos :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#aintec-fluxos *{animation:none!important;transition:none!important}}
+
+#aintec-fluxos .af-top{background:radial-gradient(120% 140% at 100% 0%,rgba(43,179,137,.35),transparent 55%),var(--gd);color:#fff;padding:clamp(28px,4vw,48px) clamp(20px,4vw,48px) 28px;border-radius:24px 24px 0 0;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+#aintec-fluxos .af-logo{width:72px;height:72px;flex:none;opacity:.95}
+#aintec-fluxos .af-logo-txt{font-weight:600;letter-spacing:.08em;font-size:15px;flex:none;opacity:.8}
+#aintec-fluxos .af-top h2{margin:0;font-family:var(--serif);font-size:clamp(28px,4.2vw,48px);line-height:1.05;color:#fff;font-weight:700;letter-spacing:-.035em}
+#aintec-fluxos .af-top h2 em{font-style:normal;color:#9FE3C6}
+#aintec-fluxos .af-top p{margin:12px 0 0;opacity:.75;max-width:58ch;font-size:15px}
+
+#aintec-fluxos .af-bar{background:var(--gd);color:#fff;border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 24px 24px;padding:14px clamp(20px,4vw,48px) 18px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+#aintec-fluxos .af-seg{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px}
+#aintec-fluxos .af-seg button{border:0;background:none;color:#fff;padding:9px 16px;border-radius:999px;min-height:40px;font-size:15px}
+#aintec-fluxos .af-seg button[aria-pressed=true]{background:#fff;color:var(--gd);font-weight:600}
+#aintec-fluxos .af-pdf{margin-left:auto;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;border-radius:999px;padding:9px 18px;min-height:44px;font-size:15px}
+#aintec-fluxos .af-pdf:hover{background:rgba(255,255,255,.12)}
+#aintec-fluxos .af-pmsg{font-size:13px;opacity:.85}
+#aintec-fluxos .af-lbl{font-size:13px;opacity:.8;margin-right:8px}
+
+#aintec-fluxos .af-tabs{display:flex;gap:8px;overflow-x:auto;padding:28px clamp(16px,4vw,40px) 4px;scrollbar-width:none}
+#aintec-fluxos .af-tabs button{flex:none;border:1px solid var(--line);background:var(--card);padding:10px 18px;border-radius:999px;font-size:15px;color:var(--mut);min-height:44px;transition:all .2s}
+#aintec-fluxos .af-tabs button:hover{border-color:var(--g);color:var(--g)}
+#aintec-fluxos .af-tabs button[aria-selected=true]{color:#fff;background:var(--g);border-color:var(--g);font-weight:600}
+</style>
+</head>
+<body style="margin:0;padding:clamp(8px,2vw,24px)">
+<div id="aintec-fluxos">
+<header class="af-top">
+  <img class="af-logo" src="https://sites.uel.br/aintec/wp-content/uploads/2022/09/cropped-Logo-Reduzida-Para-o-TituloV2.png" alt="" onerror="this.outerHTML='<span class=&quot;af-logo-txt&quot;>AINTEC</span>'">
+  <div>
+    <h2>Como tramita cada <em>instrumento de inovação</em> na UEL</h2>
+    <p>Escolha o instrumento, diga quem você é e ligue as condições do seu caso. O fluxo se redesenha mostrando só as etapas que se aplicam.</p>
+  </div>
+</header>
+<div class="af-bar">
+  <div><span class="af-lbl">Eu sou</span><span class="af-seg" role="group" aria-label="Perfil"><button id="af-p-par" data-p="par">Parceiro externo</button><button id="af-p-doc" data-p="doc">Docente da UEL</button></span></div>
+  <button class="af-pdf" id="af-pdf" data-act="pdf">Salvar este fluxo em PDF</button>
+  <span class="af-pmsg" id="af-pmsg" role="status"></span>
+</div>
+<nav class="af-tabs" role="tablist" aria-label="Instrumentos" id="af-tabs"></nav>
+
+<style>
+#aintec-fluxos .af-head{padding:22px clamp(16px,4vw,40px) 6px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 36px}
+#aintec-fluxos .af-head h3{margin:0 0 8px;font-family:var(--serif);font-weight:700;font-size:clamp(26px,3vw,38px);line-height:1.08;letter-spacing:-.03em;color:var(--gd)}
+:root[data-theme=dark] #aintec-fluxos .af-head h3{color:var(--ink)}
+#aintec-fluxos .af-head .af-arts{font-size:13px;color:var(--mut)}
+#aintec-fluxos .af-head p{margin:8px 0 0;max-width:68ch}
+#aintec-fluxos .af-conds{background:var(--mint);border-radius:20px;padding:18px 20px;align-self:start}
+#aintec-fluxos .af-conds h4{margin:0 0 10px;font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:-.01em;color:var(--gd)}
+:root[data-theme=dark] #aintec-fluxos .af-conds h4{color:var(--ink)}
+#aintec-fluxos .af-tg{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;line-height:1.35;cursor:pointer}
+#aintec-fluxos .af-tg input{appearance:none;flex:none;width:40px;height:24px;border-radius:99px;background:#b9c4be;position:relative;margin:0;cursor:pointer;transition:background .2s}
+#aintec-fluxos .af-tg input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+#aintec-fluxos .af-tg input:checked{background:var(--g)}
+#aintec-fluxos .af-tg input:checked::after{transform:translateX(16px)}
+#aintec-fluxos .af-tg small{display:block;color:var(--mut);font-size:13px}
+#aintec-fluxos .af-sel{display:grid;gap:6px;padding:6px 0 4px}
+#aintec-fluxos .af-sel button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:9px 12px;min-height:44px;font-size:15px}
+#aintec-fluxos .af-sel button[aria-pressed=true]{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g);font-weight:600}
+#aintec-fluxos .af-sel small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+#aintec-fluxos .af-refnote{margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(0,44,24,.15);font-size:13px;color:var(--mut)}
+#aintec-fluxos .af-sum{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 28px;padding:12px 0 4px;border-top:1px solid var(--line)}
+#aintec-fluxos .af-sum div{font-size:13px;color:var(--mut)}
+#aintec-fluxos .af-sum b{display:block;font-family:var(--serif);font-weight:700;font-size:34px;line-height:1.05;letter-spacing:-.03em;color:var(--gd)}
+:root[data-theme=dark] #aintec-fluxos .af-sum b{color:var(--ink)}
+@media(max-width:760px){#aintec-fluxos .af-head{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="af-head" id="af-head"></section>
+
+<style>
+#aintec-fluxos .af-flowwrap{padding:8px clamp(10px,3vw,40px) 28px}
+#aintec-fluxos .af-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:10px}
+#aintec-fluxos .af-lane{font-size:13px;font-weight:600;padding:12px 16px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#aintec-fluxos .af-lane[data-l=par]{background:var(--par);color:var(--parb)}
+#aintec-fluxos .af-lane[data-l=doc]{background:var(--doc);color:var(--docb)}
+#aintec-fluxos .af-lane[data-l=uel]{background:var(--uel);color:var(--uelb)}
+#aintec-fluxos .af-you{background:var(--ac);color:#fff;border-radius:99px;padding:2px 10px;font-size:12px}
+#aintec-fluxos .af-flow{position:relative;display:grid;gap:34px;padding:12px 0}
+#aintec-fluxos .af-flow::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--par) 0 calc(33.33% - 7px),transparent 0 calc(33.33% + 7px),var(--doc) 0 calc(66.66% - 7px),transparent 0 calc(66.66% + 7px),var(--uel) 0);opacity:.7;border-radius:18px;pointer-events:none}
+#aintec-fluxos .af-flow svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#aintec-fluxos .af-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative;z-index:1;padding:0 10px}
+#aintec-fluxos .af-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;width:100%;display:block;box-shadow:0 1px 0 rgba(6,42,26,.03),0 10px 24px -16px rgba(6,42,26,.25);transition:box-shadow .2s,opacity .2s,transform .2s;animation:afin .35s ease both}
+@keyframes afin{from{opacity:0;transform:translateY(6px)}}
+#aintec-fluxos .af-card:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(6,42,26,.03),0 16px 32px -16px rgba(6,42,26,.35)}
+#aintec-fluxos .af-card[data-l=par] .af-n{background:var(--parb)}
+#aintec-fluxos .af-card[data-l=doc] .af-n{background:var(--docb)}
+#aintec-fluxos .af-card[data-l=all],#aintec-fluxos .af-card[data-l=pd],#aintec-fluxos .af-card[data-l=du]{background:linear-gradient(90deg,var(--mint),var(--card) 70%)}
+#aintec-fluxos .af-card.mine{border-color:var(--ac);box-shadow:0 0 0 3px rgba(43,179,137,.15),0 10px 24px -16px rgba(6,42,26,.25)}
+#aintec-fluxos .af-card.off{opacity:.5;border-style:dashed;background:transparent;box-shadow:none}
+#aintec-fluxos .af-card.off .af-t{text-decoration:line-through}
+#aintec-fluxos .af-ey{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut);margin-bottom:2px}
+#aintec-fluxos .af-n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--uelb);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+:root[data-theme=dark] #aintec-fluxos .af-n{background:var(--g)}
+#aintec-fluxos .af-t{font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.3;letter-spacing:-.015em;display:block;margin-top:4px}
+#aintec-fluxos .af-w{font-size:13px;color:var(--mut);display:block;margin-top:2px}
+#aintec-fluxos .af-tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--mint);color:var(--gd)}
+:root[data-theme=dark] #aintec-fluxos .af-tag{color:var(--ink)}
+#aintec-fluxos .af-tag.warn{background:#fff1d6;color:#7a4b00}
+#aintec-fluxos .af-det{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+#aintec-fluxos .af-card[aria-expanded=true] .af-det{display:block}
+#aintec-fluxos .af-det dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+#aintec-fluxos .af-det dt{color:var(--mut);font-size:13px}
+#aintec-fluxos .af-det dd{margin:0}
+#aintec-fluxos .af-dl{display:inline-block;margin-top:8px;font-size:13px;color:var(--mut);border:1px dashed var(--line);border-radius:8px;padding:4px 10px}
+#aintec-fluxos .af-hint{font-size:13px;color:var(--mut);margin:0 0 8px}
+@media screen and (max-width:760px){
+#aintec-fluxos .af-lanes{display:none}
+#aintec-fluxos .af-flow::before{display:none}
+#aintec-fluxos .af-row{grid-template-columns:minmax(0,1fr);padding:0}
+#aintec-fluxos .af-card{grid-column:1/-1!important}
+}
+</style>
+<section class="af-flowwrap">
+  <p class="af-hint">Toque numa etapa para ver o documento, o responsável, o prazo e o fundamento. Etapas riscadas ficam dispensadas por modelo referencial.</p>
+  <div class="af-lanes" id="af-lanes"></div>
+  <div class="af-flow" id="af-flow"></div>
+</section>
+
+<style>
+#aintec-fluxos .af-mine{margin:8px clamp(16px,4vw,40px) 32px;border-radius:24px;background:radial-gradient(120% 140% at 0% 100%,rgba(43,179,137,.28),transparent 55%),var(--gd)!important;background:var(--gd);color:#fff;padding:20px clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 32px}
+#aintec-fluxos .af-mine h4{margin:0;font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-.025em;color:#fff}
+#aintec-fluxos .af-mine p{margin:6px 0 0;opacity:.85;font-size:14px}
+#aintec-fluxos .af-mine ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:m}
+#aintec-fluxos .af-mine li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px 10px 44px;position:relative;font-size:15px;line-height:1.4;counter-increment:m}
+#aintec-fluxos .af-mine li::before{content:counter(m);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font-size:12px;font-weight:700}
+#aintec-fluxos .af-mine li small{display:block;opacity:.75;font-size:13px}
+#aintec-fluxos .af-foot{padding:0 clamp(16px,4vw,40px) 24px;font-size:13px;color:var(--mut)}
+#aintec-fluxos .af-foot p{margin:4px 0;max-width:90ch}
+@media(max-width:760px){#aintec-fluxos .af-mine{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="af-mine" id="af-mine"></section>
+<section class="af-print" id="af-print" aria-hidden="true"></section>
+<style>
+#aintec-fluxos .af-contact{margin:0 clamp(16px,4vw,40px) 24px;padding:18px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 36px;align-items:baseline}
+#aintec-fluxos .af-contact h4{margin:0;font-family:var(--serif);font-weight:700;font-size:24px;letter-spacing:-.025em;color:var(--gd);flex-basis:100%}
+#aintec-fluxos .af-contact div{font-size:15px}
+#aintec-fluxos .af-contact span{display:block;font-size:13px;color:var(--mut)}
+#aintec-fluxos .af-contact a{color:var(--g);font-weight:700}
+#aintec-fluxos .af-print{display:none}
+@media print{
+  body *{visibility:hidden}
+  #aintec-fluxos,#aintec-fluxos *{visibility:visible}
+  #aintec-fluxos{position:absolute;left:0;top:0;width:100%;max-width:none;--bg:#fff;--ink:#111;--card:#fff}
+  #aintec-fluxos .af-bar,#aintec-fluxos .af-tabs,#aintec-fluxos .af-hint,#aintec-fluxos .af-mine{display:none!important}
+  #aintec-fluxos .af-top{padding:14px 18px;border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #aintec-fluxos .af-head{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  #aintec-fluxos .af-sel button[aria-pressed=false],#aintec-fluxos .af-tg small{display:none}
+  #aintec-fluxos .af-card,#aintec-fluxos .af-row{break-inside:avoid;animation:none}
+  #aintec-fluxos .af-flow svg{display:none}
+  #aintec-fluxos .af-flow{gap:10px}
+  #aintec-fluxos .af-flow::before,#aintec-fluxos .af-lane,#aintec-fluxos .af-n,#aintec-fluxos .af-conds{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #aintec-fluxos .af-print{display:block;padding:0 18px;break-before:page}
+  #aintec-fluxos .af-print table{width:100%;border-collapse:collapse;font-size:11px}
+  #aintec-fluxos .af-print th,#aintec-fluxos .af-print td{border:1px solid #ccc;padding:5px 6px;text-align:left;vertical-align:top}
+  #aintec-fluxos .af-print h4{margin:0 0 8px;font-size:15px}
+}
+</style>
+<section class="af-contact">
+  <h4>Dúvidas sobre o seu caso? Fale com a AINTEC</h4>
+  <div><span>E-mail</span><a href="mailto:aintec@uel.br">aintec@uel.br</a></div>
+  <div><span>Telefone</span>(43) 3371-5812</div>
+  <div><span>WhatsApp</span>(43) 99941-2056</div>
+  <div><span>Endereço</span>Rod. Celso Garcia Cid, PR 445, Km 380, Campus Universitário, Londrina (PR)</div>
+</section>
+<footer class="af-foot">
+  <p>Fluxos elaborados a partir do regulamento anexo à Resolução CA nº 089/2026 da UEL. Os artigos indicados são os desse regulamento, salvo menção a outra norma.</p>
+  <p>A Resolução não fixa prazo para a manifestação da Procuradoria Jurídica nem para a deliberação do Conselho de Administração. Os modelos de documentos estão sendo preparados pela AINTEC (art. 59 do regulamento anexo à Res. CA nº 089/2026) e serão disponibilizados neste site.</p>
+  <p>Versão preliminar, sujeita à Instrução de Serviço da AINTEC.</p>
+</footer>
+
+<script>
+{
+const R = 'Res. CA nº 089/2026';
+const ar = a => 'art. ' + a + ' do regulamento anexo à ' + R;
+const PJU = (a, extra) => ({l:'uel', f:'Jurídico', t:'Análise da Procuradoria Jurídica', who:'PJU', d:'Parecer de conformidade jurídica; ajustes negociados com a outra parte até a aprovação.' + (extra||''), p:'Sem prazo fixado na Resolução', a:a, k:'pju'});
+const CA = (a) => ({l:'uel', f:'Aprovação', t:'Deliberação do Conselho de Administração', who:'CA', d:'O processo instruído com a versão final vai à pauta do CA.', p:'Sem prazo fixado na Resolução', a:a, k:'ca'});
+const ASS = (a, l, d) => ({l:l||'all', f:'Assinatura', t:'Assinatura do instrumento', who:'Todas as partes', d:d||'Assinatura pelas partes. Pela UEL assina a Reitoria ou, com delegação por Portaria, o(a) Diretor(a) da AINTEC.', p:'Após aprovação', a:a});
+const FUND = 'fund', ref = s => s.ref;
+
+const I = [
+{id:'sigilo', nome:'Termo de Sigilo', full:'Termo de Sigilo e/ou Confidencialidade', arts:'arts. 2º a 11', pos:'60 dias', ref:true,
+ intro:'Obrigatório antes de qualquer troca de informação sensível para avaliar uma parceria ou um contrato, com pessoa física ou jurídica. Protege dados técnicos não divulgados, criações protegíveis, dados comerciais e propostas em negociação.',
+ tg:[{k:'modelo', def:true, t:'O parceiro aceita o modelo de Termo da UEL', s:'Com o modelo referencial, a Procuradoria Jurídica e o Conselho de Administração saem do caminho. Com minuta própria, as duas etapas voltam.'}],
+ st:[
+  {l:'doc', f:'Origem', t:'Identifica a necessidade do sigilo', who:'Docente, discente ou agente universitário', d:'Antes de trocar informações técnicas, científicas, comerciais ou estratégicas com um terceiro para avaliar parceria ou contrato.', p:'Antes da troca de informação', a:'2º e 4º'},
+  {l:'par', f:'Origem', t:'Manifesta interesse na parceria', who:'Parceiro externo', d:'Contato com o docente ou diretamente com a AINTEC; qualquer dos dois pode iniciar o processo. Nesta fase não se compartilha nenhum dado sensível.', p:'Antes da troca de informação', a:'2º e 6º'},
+  {l:'du', f:'Minuta', t:'Envia o modelo de Termo', who:'Docente ou AINTEC', d:'Quem fez o primeiro contato envia ao parceiro o modelo padrão disponível no site da AINTEC.', p:'—', a:'5º e 6º', m:'Modelo de Termo de Sigilo'},
+  {l:'par', f:'Minuta', t:'Informa partes, escopo e prazo do sigilo', who:'Parceiro externo', d:'Razão social, CNPJ e representante legal; quais informações serão trocadas; por quanto tempo devem ficar sob sigilo.', p:'—', a:'5º'},
+  PJU('7º, II, 8º e 55', ' Só ocorre se a minuta fugir do modelo coberto pelo parecer referencial.'),
+  {l:'uel', f:'Instrução', t:'Parecer técnico da AINTEC', who:'AINTEC', d:'Análise preliminar justificando o interesse da UEL na confidencialidade.', p:'—', a:'7º, I'},
+  {l:'uel', f:'Aprovação', t:'Deliberação do Conselho de Administração', who:'CA', d:'Exigida quando a minuta foge do instrumento referencial aprovado pelo CA.', p:'Sem prazo fixado na Resolução', a:'7º, III, 9º e 56', k:'ca'},
+  {l:'par', f:'Assinatura', t:'Assina o Termo', who:'Representante legal do parceiro', d:'Assinatura pelo representante legal indicado na minuta.', p:'—', a:'8º'},
+  {l:'uel', f:'Assinatura', t:'Assina pela UEL e arquiva', who:'Reitoria ou Diretor(a) da AINTEC', d:'O(a) Diretor(a) da AINTEC assina só com delegação por Portaria. A AINTEC arquiva no sistema institucional e envia cópia à unidade proponente e ao parceiro.', p:'—', a:'8º e 10'},
+  {l:'pd', f:'Liberação', t:'Troca de informações liberada', who:'Parceiro e docente', d:'Com a via assinada em mãos, as partes podem trocar informações, somente dentro do escopo definido no Termo.', p:'Após receber a via assinada', a:'8º'},
+  {l:'uel', f:'Pós-assinatura', t:'Publicações e cópias', who:'AINTEC', d:'Extrato no DOE-PR; cópias aos envolvidos; versão tarjada (sigilo, estratégia e LGPD) no Portal da Transparência.', p:'60 dias corridos da assinatura', a:'11'}
+ ]},
+{id:'acordo', nome:'Acordo de Cooperação', full:'Acordo de Cooperação Técnico-Científica', arts:'arts. 12 a 26', pos:'60 dias', ref:false,
+ intro:'O único instrumento que nasce do docente e passa pelo Departamento. Só admite parceira pessoa jurídica, pública ou privada, e tem ciclo completo de execução e prestação de contas.',
+ tg:[{k:FUND, def:false, t:'Haverá gestão por Fundação de Apoio', s:'Acrescenta a escolha motivada e a manifestação da Fundação antes da PJU.'}],
+ st:[
+  {l:'doc', f:'Proposta', t:'Propõe o Acordo', who:'Docente coordenador(a)', d:'Exposição de motivos; minuta do Plano de Trabalho no modelo institucional; identificação da parceira (nome, CNPJ, contatos), do coordenador e do Departamento; necessidade de Fundação e, se for o caso, a fundação sugerida.', p:'—', a:'14 e 15', m:'Modelos da proposta e do Plano de Trabalho'},
+  {l:'uel', f:'Análise', t:'Analisa e envia a minuta à parceira', who:'AINTEC', d:'Análise da documentação, pedidos de ajuste ao coordenador ou à parceira e envio da minuta do Acordo.', p:'—', a:'16'},
+  {l:'doc', f:'Análise', t:'Declaração e ajustes do coordenador', who:'Docente coordenador(a)', d:'Declara que concorda com o Plano, aceita a coordenação e tramitará o projeto interno. Atende os ajustes pedidos; a inércia paralisa o processo.', p:'30 dias corridos do pedido de ajuste', a:'16, §§ 1º e 2º'},
+  {l:'uel', f:'Departamento', t:'Aprovação no Conselho Departamental', who:'Departamento', d:'Aprova carga horária e mérito acadêmico; admite aprovação ad referendum. O processo volta direto à AINTEC, sem passar pelo Conselho de Centro.', p:'—', a:'17'},
+  {l:'par', f:'Parceira', t:'Regularidade e aceite por escrito', who:'Parceira', d:'Documentação de regularidade jurídica e fiscal e aceite por escrito da minuta do Acordo e do Plano de Trabalho.', p:'—', a:'18'},
+  {l:'uel', f:'Fundação', t:'Escolha motivada da Fundação', who:'AINTEC', d:'Verifica credenciamento, regularidade, capacidade técnica e operacional e compatibilidade de finalidades. A sugestão do coordenador não vincula.', p:'—', a:'19, caput e § 1º', c:s=>s.fund},
+  {l:'uel', f:'Fundação', t:'Manifestação da Fundação sobre a minuta', who:'Fundação de Apoio', d:'Recebe cópia integral da minuta e do Plano e se manifesta antes da Procuradoria.', p:'Antes da PJU', a:'19, § 2º', c:s=>s.fund},
+  PJU('20 e 55'),
+  CA('20, § 2º, 21 e 56'),
+  ASS('22', 'all', 'Assinam o Acordo, o Plano de Trabalho e a declaração do coordenador.'),
+  {l:'uel', f:'Pós-assinatura', t:'Publicações, portarias e cópias', who:'AINTEC e Reitoria', d:'Extrato no DOE-PR; portarias de gestor(a), fiscal e coordenador(a); cópias aos nomeados e Departamentos; versão tarjada no Portal da Transparência.', dx:s=>s.fund?' Comunicação à Fundação para registro e recebimento.':'', p:'60 dias corridos da assinatura', a:'23'},
+  {l:'doc', f:'Execução', t:'Relatório simplificado de execução', who:'Coordenador(a), gestor(a) e fiscal', d:'Enviado à AINTEC, que controla vigência, obrigações e resultados.', p:'No máximo a cada 12 meses', a:'24'},
+  {l:'doc', f:'Encerramento', t:'Relatório final', who:'Docente coordenador(a)', d:'No modelo da AINTEC: atividades, metas, finalização, pendências justificadas e propriedade intelectual gerada.', dx:s=>s.fund?' Vai também à Fundação.':' Sem Fundação, acompanha os documentos financeiros exigidos pela Pró-Reitoria competente.', p:'60 dias corridos do fim da vigência', a:'25, §§ 1º, 3º e 6º', m:'Modelo de relatório final'},
+  {l:'uel', f:'Encerramento', t:'Relatório financeiro final', who:'Fundação de Apoio', d:'Apresenta à AINTEC e à unidade acadêmica o relatório financeiro final junto com o técnico, assinado por ambos.', p:'60 dias do recebimento', a:'25, § 2º', c:s=>s.fund},
+  {l:'uel', f:'Encerramento', t:'Parecer conclusivo e aprovação do CA', who:'AINTEC e CA', d:'A AINTEC emite parecer técnico sobre os relatórios e envia ao CA. Após a aprovação, os Conselhos de Centro e de Departamento recebem cópia para ciência.', p:'—', a:'25, §§ 4º e 5º'}
+ ]},
+{id:'ajuste-pi', nome:'Ajuste de PI', full:'Contrato de Ajuste de Propriedade Intelectual', arts:'arts. 27 a 30', pos:'15 dias', ref:true,
+ intro:'Formaliza titularidade, percentuais de cotitularidade e obrigações de gestão de uma criação desenvolvida com terceiro, nacional ou estrangeiro. O caminho depende de quem detém a maior parte.',
+ tg:[{k:'maj', type:'sel', def:'uel', t:'Quem tem o maior percentual da criação?', o:[['uel','A UEL','Entrada pelo Comunicado de Invenção; minuta da UEL'],['par','A instituição parceira','Minuta vem da titular majoritária']]},{k:'modelo', def:true, t:'A minuta segue o modelo padrão da UEL', s:'Com o modelo referencial, a Procuradoria Jurídica e o Conselho de Administração saem do caminho. Se a parceira majoritária usar minuta própria ou alterar o modelo, as duas etapas voltam.'}],
+ st:[
+  {l:'doc', f:'Entrada', t:'Comunicado de Invenção', who:'Docente inventor(a)', d:'Formulário do site da AINTEC indicando a parceria nos campos próprios. Para know-how, o mesmo formulário com a ressalva.', p:'—', a:'28, I e parágrafo único', c:s=>s.maj==='uel', m:'Comunicado de Invenção'},
+  {l:'uel', f:'Entrada', t:'Contata a cotitular', who:'AINTEC', d:'Envia a minuta padrão do Ajuste e o modelo de procuração institucional.', p:'—', a:'28, II', c:s=>s.maj==='uel', m:'Minuta padrão do Ajuste e procuração'},
+  {l:'par', f:'Entrada', t:'Devolve minuta e procuração', who:'Instituição parceira', d:'Minuta preenchida, procuração assinada e documentos solicitados.', p:'—', a:'28, III', c:s=>s.maj==='uel'},
+  {l:'par', f:'Entrada', t:'Envia minuta indicando a UEL como cotitular', who:'Titular majoritária', d:'Com modelo de procuração para a autoridade competente da UEL.', dx:s=>s.modelo?' Neste caso, optou por usar o modelo da UEL, inclusive de procuração.':' Neste caso, usa minuta própria.', p:'—', a:'29, I e parágrafo único', c:s=>s.maj==='par'},
+  PJU('28, IV e V, 29, II, e 55'),
+  CA('28, VI, 29, II, e 56'),
+  ASS('28, VII', 'all'),
+  {l:'uel', f:'Pós-assinatura', t:'Publicações e cópias', who:'AINTEC', d:'Extrato no DOE-PR, cópias aos envolvidos e versão tarjada no Portal da Transparência. É o único instrumento com prazo de 15 dias.', p:'15 dias corridos da assinatura', a:'30'}
+ ]},
+{id:'tt', nome:'Transferência de Tecnologia', full:'Transferência de Tecnologia', arts:'arts. 31 a 43', pos:'60 dias', ref:false,
+ intro:'Licenciamento de criação protegida (patente, software, cultivar, marca, desenho industrial, topografia), cessão, know-how ou acesso controlado para avaliação. Toda negociação é conduzida pela AINTEC, sempre com a participação de Fundação de Apoio.',
+ tg:[{k:'rota', type:'sel', def:'r2', t:'Como a negociação começa?', o:[['r1','Oferta pública da UEL','Obrigatória quando houver exclusividade'],['r2','A empresa procura a UEL','Comunicação Formal de Interesse'],['r3','Desenvolvimento conjunto','Exclusividade sem oferta pública, com o próprio parceiro']]}],
+ st:[
+  {l:'uel', f:'Enquadramento', t:'Define a modalidade', who:'AINTEC', d:'Licenciamento, cessão, know-how ou acesso controlado temporário para avaliação.', p:'—', a:'31, §§ 1º e 2º'},
+  {l:'doc', f:'Inventor', t:'Ciência do inventor, por escrito', who:'Docente inventor(a)', d:'O inventor é informado da transferência pretendida e registra ciência por escrito, juntada ao processo. Não se trata de anuência: a decisão sobre a transferência é da UEL.', p:'Antes da negociação', m:'Modelo de termo de ciência do inventor', base:'Prática da AINTEC; o regulamento anexo à Res. CA nº 089/2026 não disciplina o papel do inventor'},
+  {l:'uel', f:'Oferta', t:'Publica o Extrato de Oferta Tecnológica', who:'AINTEC', d:'Com ampla publicidade: criação, descrição, data limite de manifestação e de celebração, habilitação, penalidades e desclassificação.', p:'Conforme o extrato', a:'32', c:s=>s.rota==='r1'},
+  {l:'par', f:'Oferta', t:'Manifesta-se no prazo do extrato', who:'Empresa interessada', d:'Dentro da data limite fixada no Extrato de Oferta Tecnológica.', p:'Data limite do extrato', a:'32', c:s=>s.rota==='r1'},
+  {l:'par', f:'Interesse', t:'Comunicação Formal de Interesse', who:'Empresa interessada', d:'No modelo do site: justificativa, proponente e representantes, se pretende exclusividade e capacidade de inserção no mercado.', p:'—', a:'33', c:s=>s.rota==='r2', m:'Modelo de Comunicação Formal de Interesse'},
+  {l:'uel', f:'Interesse', t:'Admissibilidade, seleção e negociação', who:'AINTEC', d:'Verifica a admissibilidade, publica extrato de oferta quando aplicável, seleciona a proposta mais vantajosa e negocia com o selecionado.', p:'—', a:'34', c:s=>s.rota==='r2'},
+  {l:'uel', f:'Conjunto', t:'Justifica a contratação direta', who:'AINTEC', d:'Justificativa formal, comprovação da parceria (pode ser o Acordo de Cooperação e o Plano de Trabalho assinados) e parecer técnico sobre a inviabilidade de competição, nos termos do art. 13, § 2º, da Lei Estadual nº 20.541/2021.', p:'—', a:'35', c:s=>s.rota==='r3'},
+  {l:'doc', f:'Inventor', t:'Apoio técnico na negociação', who:'Docente inventor(a)', d:'Apoia a AINTEC nas questões técnicas da negociação: escopo da tecnologia, estágio de desenvolvimento, necessidades de transferência de conhecimento.', p:'Durante a negociação', base:'Prática da AINTEC; o regulamento anexo à Res. CA nº 089/2026 não disciplina o papel do inventor'},
+  {l:'par', f:'Habilitação', t:'Comprova a habilitação', who:'Empresa interessada', d:'Capacidade e regularidade jurídica, técnica, fiscal e econômica, conforme o art. 96 do Decreto Estadual nº 10.086/2022.', p:'—', a:'36'},
+  {l:'uel', f:'Fundação', t:'Escolha e manifestação da Fundação', who:'AINTEC e Fundação de Apoio', d:'Justificativa técnica da escolha; a Fundação recebe a minuta e se manifesta sobre as obrigações sob sua responsabilidade.', p:'Antes da PJU', a:'37'},
+  PJU('38 e 55'),
+  CA('39 e 56'),
+  ASS('40', 'all', 'Assinatura do contrato pelas partes.'),
+  {l:'uel', f:'Pós-assinatura', t:'Publicações, portarias e cópias', who:'AINTEC e Reitoria', d:'Extrato no DOE-PR, portarias de gestor(a) e fiscal, cópias aos nomeados e versão tarjada no Portal da Transparência.', p:'60 dias corridos da assinatura', a:'41'},
+  {l:'doc', f:'Execução', t:'Atua na transferência da tecnologia', who:'Docente inventor(a)', d:'Participa da transferência em si: repasse de know-how, treinamento e suporte à absorção da tecnologia pela empresa, nos termos do contrato.', p:'Conforme o contrato', base:'Prática da AINTEC; o regulamento anexo à Res. CA nº 089/2026 não disciplina o papel do inventor'},
+  {l:'uel', f:'Execução', t:'Acompanhamento e royalties', who:'AINTEC', d:'Controle de prazos, indicadores, obrigações, royalties e prestações de contas.', dx:()=>' Os royalties podem ficar na Fundação de Apoio para operar os percentuais internos.', p:'Contínuo', a:'42 e 43'}
+ ]}
+];
+
+const LN = {par:'Parceiro externo', doc:'Docente / coordenador(a)', uel:'AINTEC e órgãos da UEL'};
+const COL = {par:'1', doc:'2', uel:'3', pd:'1 / 3', du:'2 / 4', all:'1 / 4'};
+const S = {persp:'par', cur:'sigilo'};
+I.forEach(x => { S[x.id] = {}; x.tg.forEach(t => S[x.id][t.k] = t.def); });
+try { const p = localStorage.getItem('af-persp'); if (p) S.persp = p; } catch(e){}
+
+const $ = id => document.getElementById(id);
+const tabs = $('af-tabs'), head = $('af-head'), lanes = $('af-lanes'), flow = $('af-flow'), mine = $('af-mine');
+const open = new Set();
+
+tabs.innerHTML = I.map(x => `<button role="tab" id="af-t-${x.id}" data-i="${x.id}">${x.nome}</button>`).join('');
+
+function st(x){ return Object.assign({}, S[x.id]); }
+function isMine(l){ return l === S.persp || l === 'all' || l === 'pd' || (l === 'du' && S.persp === 'doc'); }
+
+function render(){
+  const x = I.find(i => i.id === S.cur), s = st(x);
+  tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.i === x.id));
+  document.querySelectorAll('#aintec-fluxos .af-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === S.persp));
+
+  const steps = x.st.filter(z => !z.c || z.c(s));
+  const off = z => !!(z.k && x.ref && s.modelo);
+  const active = steps.filter(z => !off(z));
+  const my = active.filter(z => isMine(z.l));
+  const skipped = steps.length - active.length;
+
+  const tgHtml = x.tg.map(t => t.type === 'sel'
+    ? `<div class="af-tg" style="display:block"><b style="font-size:14px">${t.t}</b><div class="af-sel">${t.o.map(o => `<button data-k="${t.k}" data-v="${o[0]}" aria-pressed="${s[t.k]===o[0]}">${o[1]}<small>${o[2]}</small></button>`).join('')}</div></div>`
+    : `<label class="af-tg"><input type="checkbox" data-k="${t.k}" ${s[t.k]?'checked':''}><span>${t.t}<small>${t.s}</small></span></label>`).join('');
+
+  head.innerHTML = `<div><h3>${x.full}</h3><div class="af-arts">${x.arts} do regulamento anexo à ${R}</div><p>${x.intro}</p></div>
+  <div class="af-conds"><h4>Condições do seu caso</h4>${tgHtml}
+  <p class="af-refnote">${x.ref ? 'Há modelo referencial aprovado: seguindo o modelo, a análise da PJU e a deliberação do CA ficam dispensadas (arts. 55 e 56 do regulamento anexo à ' + R + ').' : 'Ainda não há modelo referencial para este instrumento: a análise da PJU e a deliberação do CA são sempre necessárias.'}</p></div>
+  <div class="af-sum"><div><b>${active.length}</b>etapas neste caso</div><div><b>${my.length}</b>com participação sua</div>${x.ref?`<div><b>${skipped}</b>dispensadas pelo modelo</div>`:''}<div><b>${x.pos}</b>para as publicações após a assinatura</div></div>`;
+
+  lanes.innerHTML = ['par','doc','uel'].map(l => `<div class="af-lane" data-l="${l}">${LN[l]}${l===S.persp?'<span class="af-you">você</span>':''}</div>`).join('');
+
+  let n = 0;
+  flow.innerHTML = '<svg aria-hidden="true"><defs><marker id="af-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1L9,5L1,9" fill="none" stroke="#2BB389" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>' +
+  steps.map((z, i) => {
+    const o = off(z), key = x.id + i, num = o ? '–' : ++n;
+    const lane = z.l === 'pd' ? 'Parceiro e docente' : z.l === 'du' ? 'Docente ou AINTEC' : z.l === 'all' ? 'Todas as partes' : LN[z.l];
+    const tag = o ? `<span class="af-tag warn">Dispensada: ${z.k==='pju'?'parecer referencial (art. 55)':'instrumento referencial (art. 56)'}</span>`
+      : z.p && z.p !== '—' ? `<span class="af-tag">${z.p}</span>` : '';
+    return `<div class="af-row"><button class="af-card${o?' off':''}${isMine(z.l)&&!o&&z.l!=='uel'?' mine':''}" data-l="${z.l}" data-key="${key}" aria-expanded="${open.has(key)}" style="grid-column:${COL[z.l]}">
+      <span class="af-ey"><span class="af-n">${num}</span>${z.f} · ${lane}</span>
+      <span class="af-t">${z.t}</span><span class="af-w">${z.who}</span>${tag}
+      <span class="af-det"><dl><dt>O quê</dt><dd>${z.d}${z.dx?z.dx(s):''}</dd><dt>Quem</dt><dd>${z.who}</dd><dt>Prazo</dt><dd>${z.p}</dd><dt>Base</dt><dd>${z.base || 'Art'+ar(z.a).slice(1)}</dd></dl>${z.m?`<span class="af-dl">${z.m}: em breve no site</span>`:''}</span>
+    </button></div>`;
+  }).join('');
+
+  const who = S.persp === 'par' ? 'parceiro externo' : 'docente';
+  const mineList = my.filter(z => z.l !== 'uel');
+  mine.innerHTML = `<div><h4>O que cabe a você como ${who}</h4><p>${mineList.length ? 'Estas são as suas entregas no ' + x.nome + '. O restante tramita dentro da UEL.' : 'Neste instrumento a Resolução não atribui etapas próprias ao ' + who + '. O contato é feito com a AINTEC, que conduz o processo.'}</p></div>
+  <ol>${mineList.map(z => `<li>${z.t}<small>${z.p && z.p!=='—' ? z.p + ' · ' : ''}${z.base ? 'prática da AINTEC' : 'art. ' + z.a + ' do regulamento anexo à ' + R}</small></li>`).join('')}</ol>`;
+
+  $('af-print').innerHTML = `<h4>Checklist · ${x.full}</h4><table><thead><tr><th>#</th><th>Etapa</th><th>Quem</th><th>Prazo</th><th>Base</th></tr></thead><tbody>${(() => { let k = 0; return steps.map(z => off(z) ? `<tr><td>–</td><td>${z.t} (dispensada)</td><td>${z.who}</td><td>—</td><td>${z.base || 'art. ' + z.a}</td></tr>` : `<tr><td>${++k}</td><td><b>${z.t}</b><br>${z.d}${z.dx ? z.dx(s) : ''}</td><td>${z.who}</td><td>${z.p}</td><td>${z.base || 'art. ' + z.a + ' do regulamento anexo à ' + R}</td></tr>`).join(''); })()}</tbody></table>`;
+  requestAnimationFrame(draw);
+  const at = $('af-t-' + x.id);
+  if (at) tabs.scrollTo({left: at.offsetLeft - 16, behavior: 'smooth'});
+}
+
+function draw(){
+  const svg = flow.querySelector('svg'); if (!svg) return;
+  const fb = flow.getBoundingClientRect();
+  const cards = [...flow.querySelectorAll('.af-card')].map(c => c.getBoundingClientRect());
+  svg.querySelectorAll('path.c').forEach(p => p.remove());
+  for (let i = 0; i < cards.length - 1; i++) {
+    const a = cards[i], b = cards[i+1];
+    const x1 = a.left + a.width/2 - fb.left, y1 = a.bottom - fb.top;
+    const x2 = b.left + b.width/2 - fb.left, y2 = b.top - fb.top - 2;
+    const ym = (y1 + y2) / 2;
+    const r = Math.min(12, Math.abs(x2 - x1) / 2, (y2 - y1) / 2), sx = x2 > x1 ? 1 : -1;
+    const p = Math.abs(x1 - x2) < 2 ? `M${x1},${y1}V${y2}` : `M${x1},${y1}V${ym - r}Q${x1},${ym} ${x1 + sx*r},${ym}H${x2 - sx*r}Q${x2},${ym} ${x2},${ym + r}V${y2}`;
+    const els = flow.querySelectorAll('.af-card');
+    const dim = els[i].classList.contains('off') || els[i+1].classList.contains('off');
+    svg.insertAdjacentHTML('beforeend', `<path class="c" d="${p}" fill="none" stroke="${dim?'#B5C1BA':'#2BB389'}" stroke-width="1.75" stroke-linecap="round" ${dim?'stroke-dasharray="2 6"':''} marker-end="url(#af-ar)"/>`);
+  }
+}
+
+const root = $('aintec-fluxos');
+root.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t || !root.contains(t)) return;
+  if (t.dataset.act === 'pdf') {
+    const msg = $('af-pmsg'); msg.textContent = '';
+    try { window.print(); } catch(er) { msg.textContent = 'A impressão não está disponível nesta visualização; use a página no site da AINTEC.'; }
+    return;
+  }
+  if (t.dataset.i) { S.cur = t.dataset.i; open.clear(); try { history.replaceState(null, '', '#' + S.cur); } catch(er){} render(); }
+  else if (t.dataset.p) { S.persp = t.dataset.p; try { localStorage.setItem('af-persp', S.persp); } catch(er){} render(); }
+  else if (t.dataset.v) { S[S.cur][t.dataset.k] = t.dataset.v; render(); }
+  else if (t.dataset.key) { const k = t.dataset.key; open.has(k) ? open.delete(k) : open.add(k); t.setAttribute('aria-expanded', open.has(k)); requestAnimationFrame(draw); }
+});
+root.addEventListener('change', e => {
+  const k = e.target.dataset && e.target.dataset.k; if (!k) return;
+  S[S.cur][k] = e.target.checked;
+  render();
+});
+tabs.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const ix = I.findIndex(x => x.id === S.cur), nx = I[(ix + (e.key === 'ArrowRight' ? 1 : I.length - 1)) % I.length];
+  S.cur = nx.id; render(); $('af-t-' + nx.id).focus();
+});
+const h = (location.hash || '').slice(1);
+if (I.some(x => x.id === h)) S.cur = h;
+const afRO = new ResizeObserver(() => draw()); afRO.observe(flow);
+window.addEventListener('beforeprint', () => draw());
+window.addEventListener('afterprint', () => draw());
+try { matchMedia('print').addEventListener('change', () => draw()); } catch(er){}
+render();
+}
+</script>
+<!-- AINTEC-FLUXOS:END -->
+</div>
+</body>
+</html>
