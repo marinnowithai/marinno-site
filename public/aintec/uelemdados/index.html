@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>UEL em Dados 2026</title>
+<meta name="description" content="Versão interativa do UEL em Dados 2026: estrutura, servidores, graduação, pós-graduação, avaliações externas, projetos, internacionalização e serviços da Universidade Estadual de Londrina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#546bb1; --azul-esc:#3d4f8a; --azul-claro:#e8ecf7;
+  --laranja:#f4a14a; --laranja-esc:#d9822b; --pessego:#fde3c8; --pessego-claro:#fff3e6;
+  --verde:#8fbd33; --tinta:#1f2433; --cinza:#5b6070; --linha:#e3e0da; --fundo:#ffffff;
+  --cond:"Roboto Condensed","Arial Narrow",Arial,sans-serif;
+  --sans:Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:var(--sans);color:var(--tinta);background:var(--fundo);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--azul)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav.top{position:sticky;top:0;z-index:50;background:var(--azul);box-shadow:0 2px 0 var(--laranja)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+nav.top .brand{font-family:var(--cond);font-weight:700;color:#fff;font-size:20px;letter-spacing:.5px;white-space:nowrap;text-decoration:none}
+nav.top .brand em{color:var(--laranja);font-weight:700}
+nav.top ul{list-style:none;margin:0;padding:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.top ul::-webkit-scrollbar{display:none}
+nav.top li a{display:block;padding:8px 10px;color:#dfe5f6;text-decoration:none;font-family:var(--cond);font-size:15px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;border-radius:4px}
+nav.top li a:hover{color:#fff;background:rgba(255,255,255,.1)}
+nav.top li a.ativo{color:var(--azul);background:var(--laranja)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:#fff;padding:120px 0 84px}
+.hero svg.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero h1{font-family:var(--cond);color:var(--laranja);margin:0;line-height:.95;font-size:clamp(64px,9vw,124px);font-weight:700}
+.hero h1 em{display:block;font-weight:400;font-size:.62em;letter-spacing:1px}
+.missao h2{font-family:var(--cond);color:var(--azul);font-size:28px;margin:0 0 8px;text-transform:uppercase}
+.missao p{margin:0;color:var(--cinza);font-size:15.5px}
+.missao .fonte{font-size:13px;margin-top:6px}
+.hashtag{display:inline-block;margin-top:22px;background:var(--verde);color:#fff;font-family:var(--cond);font-size:19px;padding:6px 16px;letter-spacing:.5px}
+.hashtag b{font-style:italic}
+
+/* KPI */
+.kpis{background:var(--azul);color:#fff;padding:36px 0;position:relative}
+.kpis::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:var(--laranja)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px}
+.kpi .n{font-family:var(--cond);font-weight:700;font-size:clamp(34px,4vw,46px);line-height:1;color:#fff}
+.kpi .l{font-size:14px;color:#dbe1f4;margin-top:6px}
+.kpi .n small{font-size:.5em;color:var(--laranja);font-weight:700}
+
+/* SEÇÕES */
+section.sec{padding:64px 0 24px}
+section.sec.alt{background:var(--pessego-claro)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec h2{font-family:var(--cond);color:var(--azul);font-size:clamp(34px,4.5vw,48px);margin:0;line-height:1;text-transform:uppercase;letter-spacing:.5px}
+.sec h2 + .sub{font-family:var(--cond);color:var(--azul);font-size:20px;text-transform:uppercase;margin-top:4px}
+.lead{color:var(--cinza);max-width:720px;margin:6px 0 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:#fff;border:1px solid var(--linha);padding:0;margin-bottom:28px}
+.card > h3{margin:0;background:var(--azul);color:#fff;font-family:var(--cond);font-size:17px;text-transform:uppercase;letter-spacing:.5px;padding:9px 16px;font-weight:700}
+.card .body{padding:18px 16px}
+.fonte{font-size:12px;color:#8a8e99;margin:10px 0 0}
+.nota{font-size:13px;color:var(--cinza);margin:8px 0 0}
+
+/* CONTROLES */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{border:1.5px solid var(--azul);background:#fff;color:var(--azul);font-family:var(--cond);font-size:14.5px;text-transform:uppercase;letter-spacing:.3px;padding:5px 12px;cursor:pointer;border-radius:999px;transition:all .15s}
+.chip:hover{background:var(--azul-claro)}
+.chip[aria-pressed="true"]{background:var(--azul);color:#fff}
+.chips.lar .chip{border-color:var(--laranja-esc);color:var(--laranja-esc)}
+.chips.lar .chip[aria-pressed="true"]{background:var(--laranja);color:#fff;border-color:var(--laranja)}
+.chip:focus-visible,.svc button:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+
+/* BARRAS */
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:grid;grid-template-columns:var(--lbl,150px) 1fr auto;align-items:center;gap:10px;font-size:14px}
+.bar-row .lbl{color:var(--tinta);line-height:1.2}
+.bar-row .track{height:20px;background:#f2f0ec;position:relative;overflow:hidden;display:flex}
+.bar-row .fill{height:100%;background:var(--azul);width:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.bar-row .fill.b{background:var(--laranja)}
+.bar-row .fill.c{background:var(--verde)}
+.bar-row .val{font-variant-numeric:tabular-nums;font-weight:500;min-width:92px;text-align:right;white-space:nowrap}
+.bar-row .val small{color:var(--cinza);font-weight:400}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--cinza);margin:0 0 12px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* COLUNAS */
+.cols{display:flex;align-items:flex-end;gap:14px;height:230px;padding-top:26px;border-bottom:2px solid var(--tinta)}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative}
+.col .stack{display:flex;flex-direction:column-reverse;width:100%;}
+.col .seg{background:var(--azul);height:0;transition:height .7s cubic-bezier(.2,.7,.2,1)}
+.col .seg.b{background:var(--laranja)} .col .seg.c{background:var(--verde)} .col .seg.d{background:#9aa7d4}
+.col .top{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;padding-bottom:3px}
+.cols-x{display:flex;gap:14px;margin-top:6px}
+.cols-x div{flex:1;text-align:center;font-family:var(--cond);font-size:15px;color:var(--cinza)}
+
+/* DONUT */
+.donut-wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.donut{width:180px;height:180px;border-radius:50%;position:relative;flex:none}
+.donut::after{content:"";position:absolute;inset:30px;background:#fff;border-radius:50%}
+.donut .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;text-align:center}
+.donut .c b{font-family:var(--cond);font-size:34px;color:var(--azul);line-height:1}
+.donut .c span{font-size:12px;color:var(--cinza)}
+.dl{list-style:none;padding:0;margin:0;font-size:14px}
+.dl li{display:flex;align-items:center;gap:8px;padding:4px 0}
+.dl li i{width:12px;height:12px;display:inline-block;flex:none}
+.dl li b{font-variant-numeric:tabular-nums}
+
+/* TABELAS */
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{background:var(--pessego);font-family:var(--cond);text-transform:uppercase;font-size:14px;text-align:left;padding:7px 10px;color:var(--tinta)}
+table.t td{padding:7px 10px;border-bottom:1px solid var(--linha);font-variant-numeric:tabular-nums}
+table.t td.n,table.t th.n{text-align:right}
+table.t tr.grp td{background:var(--pessego-claro);font-weight:700;font-family:var(--cond);text-transform:uppercase;font-size:13.5px;color:var(--azul-esc)}
+table.t tr.tot td{font-weight:700;border-top:2px solid var(--tinta)}
+table.t tbody tr:not(.grp):hover td{background:#faf8f5}
+.tbl-scroll{overflow-x:auto}
+
+/* ESTRUTURA */
+.org{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.org div{background:var(--pessego);padding:14px 14px 12px;border-left:5px solid var(--laranja)}
+.org b{display:block;font-family:var(--cond);font-size:36px;color:var(--azul);line-height:1}
+.org span{font-size:13.5px}
+.org-list{columns:2;gap:24px;font-size:14px;margin:16px 0 0;padding-left:18px;color:var(--cinza)}
+.area-bar{display:flex;height:36px;margin:12px 0 10px;overflow:hidden}
+.area-bar div{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+
+/* BIG NUMBERS */
+.bign{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.bign div{border-top:4px solid var(--laranja);padding:10px 2px}
+.bign b{display:block;font-family:var(--cond);font-size:40px;line-height:1;color:var(--azul)}
+.bign span{font-size:13.5px;color:var(--cinza)}
+
+/* RANKINGS */
+.rk-pos{display:inline-block;min-width:38px;text-align:center;font-weight:700;padding:2px 6px;border-radius:3px}
+.rk-pos.top{background:var(--verde);color:#fff}
+.stars{color:var(--laranja-esc);letter-spacing:2px}
+.selo{display:flex;gap:16px;align-items:center;background:var(--azul);color:#fff;padding:16px 18px;margin-top:18px}
+.selo .a{font-family:var(--cond);font-size:56px;font-weight:700;line-height:1;background:#fff;color:var(--azul);width:70px;height:70px;display:flex;align-items:center;justify-content:center;flex:none}
+.selo p{margin:0;font-size:14.5px}
+
+/* SERVIÇOS */
+.svc-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.svc-tools input{flex:1;min-width:220px;padding:10px 14px;border:1.5px solid var(--azul);font:inherit;font-size:15px;border-radius:999px}
+.svc-tools input:focus{outline:3px solid var(--laranja);outline-offset:1px}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.svc{background:#fff;border:1px solid var(--linha);border-top:4px solid var(--laranja)}
+.svc.apoio{border-top-color:var(--azul)}
+.svc button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:14px 16px}
+.svc .tipo{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--cinza)}
+.svc h4{margin:2px 0 6px;font-family:var(--cond);font-size:19px;color:var(--laranja-esc);text-transform:uppercase;line-height:1.1}
+.svc.apoio h4{color:var(--azul)}
+.svc .dest{font-family:var(--cond);font-size:30px;font-weight:700;line-height:1;color:var(--tinta)}
+.svc .dest-l{font-size:13.5px;color:var(--cinza)}
+.svc .mais{font-size:12.5px;color:var(--azul);margin-top:8px}
+.svc ul{list-style:none;margin:0;padding:0 16px 14px;display:none;font-size:13.5px}
+.svc.open ul{display:block}
+.svc ul li{padding:4px 0;border-top:1px dashed var(--linha)}
+.svc ul li b{font-variant-numeric:tabular-nums}
+.svc ul li.sub{font-weight:700;color:var(--azul-esc);border-top:none;padding-top:8px;font-family:var(--cond);text-transform:uppercase;font-size:13px}
+.vazio{color:var(--cinza);display:none;padding:20px 0}
+
+/* FOOTER */
+footer{background:var(--azul);color:#dbe1f4;padding:40px 0;margin-top:56px;font-size:14px;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:var(--laranja)}
+footer h3{font-family:var(--cond);color:#fff;text-transform:uppercase;margin:0 0 10px;font-size:20px}
+footer .g{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+footer p{margin:3px 0}
+footer b{color:#fff}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.bar-row .fill,.col .seg{transition:none}}
+
+@media (max-width:900px){
+  .hero .wrap,.grid2,.grid3,footer .g{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .org{grid-template-columns:repeat(2,1fr)}
+  nav.top .brand{display:none}
+  .hero{padding:48px 0 40px;border-top:10px solid var(--azul)}
+  .hero svg.deco{display:none}
+}
+@media (max-width:520px){
+  .bar-row{grid-template-columns:1fr auto;}
+  .bar-row .lbl{grid-column:1/-1}
+  .bar-row .track{grid-column:1/2}
+  .org-list{columns:1}
+  .cols{gap:6px}.cols-x{gap:6px}
+}
+@media print{nav.top{display:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Seções">
+  <div class="wrap">
+    <a class="brand" href="#inicio">UEL <em>em dados</em> 2026</a>
+    <ul id="menu">
+      <li><a href="#estrutura">Estrutura</a></li>
+      <li><a href="#servidores">Servidores</a></li>
+      <li><a href="#candidatos">Candidatos</a></li>
+      <li><a href="#graduacao">Graduação</a></li>
+      <li><a href="#pos">Pós-graduação</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#internacionalizacao">Internacional</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <svg class="deco" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="0,0 380,0 240,48 70,80 0,118" fill="#546bb1"/>
+    <polyline points="0,132 80,94 255,60 400,0" fill="none" stroke="#f4a14a" stroke-width="12"/>
+    <polygon points="1440,0 1440,190 1375,85 1320,0" fill="#546bb1"/>
+    <polyline points="1296,0 1362,100 1440,212" fill="none" stroke="#f4a14a" stroke-width="10"/>
+    <polygon points="0,520 0,488 300,466 560,500 560,520" fill="#546bb1" opacity=".9"/>
+    <polyline points="0,476 300,454 580,492" fill="none" stroke="#f4a14a" stroke-width="9"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <h1>UEL<em>EM DADOS</em>2026</h1>
+      <span class="hashtag">#UELQUE<b>TRANSFORMA</b></span>
+    </div>
+    <div class="missao">
+      <h2>A missão da UEL</h2>
+      <p>“A UEL, entidade pública e gratuita, tem como missão a gestão democrática, com plena autonomia didático-científica, comprometida com o desenvolvimento e a transformação social, econômica, política e cultural do Estado do Paraná e do Brasil. Busca garantir a indissociabilidade entre ensino, pesquisa e extensão, a igualdade de condições de acesso e de permanência discente, a liberdade e respeito ao pluralismo de ideias, tendo como finalidade a produção e a disseminação do conhecimento, formando cidadãos e profissionais com competência técnica e humanística, orientada por valores éticos de liberdade, igualdade e justiça social.”</p>
+      <p class="fonte">PDI 2024–2028</p>
+    </div>
+  </div>
+</header>
+
+<div class="kpis">
+  <div class="wrap kpi-grid">
+    <div class="kpi"><div class="n" data-count="12379">0</div><div class="l">estudantes ativos na graduação</div></div>
+    <div class="kpi"><div class="n" data-count="6235">0</div><div class="l">estudantes ativos na pós-graduação</div></div>
+    <div class="kpi"><div class="n" data-count="3900">0</div><div class="l">servidores (3.166 efetivos e 734 temporários)</div></div>
+    <div class="kpi"><div class="n" data-count="29138">0</div><div class="l">candidatos para 3.180 vagas em 2026</div></div>
+    <div class="kpi"><div class="n" data-count="54">0</div><div class="l">cursos de graduação (65 contando os turnos)</div></div>
+    <div class="kpi"><div class="n" data-count="81">0</div><div class="l">cursos stricto sensu (33 doutorados e 48 mestrados)</div></div>
+    <div class="kpi"><div class="n" data-count="17062">0</div><div class="l">participantes em projetos e programas</div></div>
+    <div class="kpi"><div class="n" data-count="305379">0</div><div class="l">pacientes atendidos no HU (2025)</div></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ESTRUTURA -->
+<section class="sec" id="estrutura">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Estrutura</h2><p class="lead">Organização administrativa e área física da universidade.</p></div></div>
+    <div class="grid2">
+      <div class="card reveal"><h3>Estrutura organizacional</h3><div class="body">
+        <div class="org">
+          <div><b>9</b><span>Centros de Estudos</span></div>
+          <div><b>58</b><span>Departamentos</span></div>
+          <div><b>6</b><span>Pró-Reitorias</span></div>
+          <div><b>15</b><span>Órgãos Suplementares</span></div>
+          <div><b>6</b><span>Órgãos de Apoio</span></div>
+          <div><b>2</b><span>Coordenadorias</span></div>
+          <div><b>4</b><span>Conselhos Superiores</span></div>
+          <div><b>1</b><span>Prefeitura do Campus</span></div>
+        </div>
+        <ul class="org-list">
+          <li>Conselho Universitário</li>
+          <li>Conselho de Administração</li>
+          <li>Conselho de Ensino, Pesquisa e Extensão</li>
+          <li>Conselho de Interação Universidade–Sociedade</li>
+          <li>Reitoria e Vice-Reitoria</li>
+          <li>Gabinete da Reitoria, Procuradoria Jurídica, Assessorias, Ouvidoria e Secretaria Geral dos Órgãos Colegiados Superiores</li>
+        </ul>
+      </div></div>
+      <div class="card reveal"><h3>Estrutura física</h3><div class="body">
+        <div class="bign" style="grid-template-columns:1fr 1fr"><div><b>236,98 ha</b><span>de área territorial total (2.369.831 m²)</span></div><div><b>2.520,51 m²</b><span>em imóveis alugados</span></div></div>
+        <div class="area-bar" role="img" aria-label="Divisão da área territorial">
+          <div style="flex:1498100;background:var(--azul)">Campus 63%</div>
+          <div style="flex:726000;background:var(--laranja)">Fazenda 31%</div>
+          <div style="flex:145730.6;background:var(--verde)">6%</div>
+        </div>
+        <table class="t">
+          <thead><tr><th>Área territorial</th><th class="n">m²</th></tr></thead>
+          <tbody>
+            <tr><td>Campus</td><td class="n">1.498.100,00</td></tr>
+            <tr><td>Fazenda Escola</td><td class="n">726.000,00</td></tr>
+            <tr><td>Área externa da UEL</td><td class="n">145.730,60</td></tr>
+            <tr class="tot"><td>Total</td><td class="n">2.369.831,00</td></tr>
+          </tbody>
+        </table>
+        <p class="fonte">Fonte: DPTE, 01/07/2026.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIDORES -->
+<section class="sec alt" id="servidores">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Servidores</h2><p class="lead">Docentes e técnicos por titulação. Entre os docentes efetivos, 92% têm doutorado.</p></div></div>
+    <div class="grid2">
+      <div class="card reveal"><h3>Titulação por vínculo</h3><div class="body">
+        <div class="chips" id="srv-vinc" role="group" aria-label="Tipo de vínculo">
+          <button class="chip" aria-pressed="true" data-v="efetivo">Efetivo</button>
+          <button class="chip" aria-pressed="false" data-v="temporario">Temporário</button>
+        </div>
+        <div class="legend" id="srv-leg"></div>
+        <div class="bars" id="srv-bars" style="--lbl:150px"></div>
+        <p class="fonte">Fonte: PRORH, 02/07/2026 (lotação – provimento).</p>
+      </div></div>
+      <div class="reveal">
+        <div class="card"><h3>Quadro geral</h3><div class="body">
+          <div class="bign">
+            <div><b>1.104</b><span>docentes efetivos</span></div>
+            <div><b>2.062</b><span>técnicos efetivos (979 no campus, 1.083 no HU)</span></div>
+            <div><b>623</b><span>docentes temporários</span></div>
+            <div><b>111</b><span>técnicos temporários</span></div>
+          </div>
+        </div></div>
+        <div class="card"><h3>Doutores no quadro docente</h3><div class="body">
+          <div class="bars" style="--lbl:110px" id="srv-dr"></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CANDIDATOS -->
+<section class="sec" id="candidatos">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Candidatos</h2><div class="sub">Vestibular / SISU / Paraná Mais</div><p class="lead">29.138 candidatos para 3.180 vagas: cerca de 9,2 candidatos por vaga.</p></div></div>
+    <div class="grid2">
+      <div class="card reveal"><h3>Vagas ofertadas (Edital 2026)</h3><div class="body">
+        <div class="donut-wrap">
+          <div class="donut" style="background:conic-gradient(var(--azul) 0 63.49%,var(--laranja) 0 81.19%,var(--verde) 0 100%)">
+            <div class="c"><b>3.180</b><span>vagas</span></div>
+          </div>
+          <ul class="dl">
+            <li><i style="background:var(--azul)"></i>Vestibular: <b>2.019</b> (63,49%)</li>
+            <li><i style="background:var(--laranja)"></i>SISU: <b>563</b> (17,70%)</li>
+            <li><i style="background:var(--verde)"></i>Paraná Mais: <b>598</b> (18,81%)</li>
+          </ul>
+        </div>
+        <p class="fonte">Fonte: COPS, Edital 2026.</p>
+      </div></div>
+      <div class="card reveal"><h3>Candidatos por estado de origem</h3><div class="body">
+        <div class="chips" id="cand-proc" role="group" aria-label="Processo seletivo">
+          <button class="chip" aria-pressed="true" data-v="total">Todos</button>
+          <button class="chip" aria-pressed="false" data-v="vest">Vestibular</button>
+          <button class="chip" aria-pressed="false" data-v="sisu">SISU</button>
+        </div>
+        <div class="bars" id="cand-bars" style="--lbl:120px"></div>
+        <p class="nota" id="cand-nota"></p>
+        <p class="fonte">Fonte: Perfil do Candidato 2026 – Vestibular (COPS); Sistema Gestão (SISU) 2026; Paraná Mais 2026 (COPS). No Paraná Mais, conta quem atingiu todos os critérios da seleção.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GRADUAÇÃO -->
+<section class="sec alt" id="graduacao">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Graduação</h2><p class="lead">Quem ingressa, quantos estudam e quantos concluem.</p></div></div>
+
+    <div class="card reveal"><h3>Perfil do ingressante 2026: dados socioeconômicos</h3><div class="body">
+      <div class="grid2" style="gap:12px;margin-bottom:6px">
+        <div>
+          <div class="nota" style="margin:0 0 6px">Forma de ingresso</div>
+          <div class="chips" id="perf-forma" role="group" aria-label="Forma de ingresso">
+            <button class="chip" aria-pressed="true" data-v="vest">Vestibular</button>
+            <button class="chip" aria-pressed="false" data-v="sisu">SISU</button>
+            <button class="chip" aria-pressed="false" data-v="apu">Aprova PR</button>
+            <button class="chip" aria-pressed="false" data-v="vru">Vagas remanescentes</button>
+          </div>
+        </div>
+        <div>
+          <div class="nota" style="margin:0 0 6px">Indicador</div>
+          <div class="chips lar" id="perf-ind" role="group" aria-label="Indicador">
+            <button class="chip" aria-pressed="true" data-v="esc">Escolaridade dos pais</button>
+            <button class="chip" aria-pressed="false" data-v="renda">Renda familiar</button>
+          </div>
+        </div>
+      </div>
+      <div class="legend" id="perf-leg"></div>
+      <div class="bars" id="perf-bars" style="--lbl:190px"></div>
+      <p class="nota" id="perf-nota"></p>
+      <p class="fonte">Fonte: Perfil do Ingressante 2026. Salário-mínimo de 2026: R$ 1.621,00. APU: Paraná Aprova Universidades; VRU: Vagas Remanescentes Unificadas.</p>
+    </div></div>
+
+    <div class="grid2">
+      <div class="card reveal"><h3>Ingressantes 2026 por cota</h3><div class="body">
+        <div class="chips" id="cota-forma" role="group" aria-label="Forma de ingresso">
+          <button class="chip" aria-pressed="true" data-v="todos">Todos</button>
+          <button class="chip" aria-pressed="false" data-v="Vestibular">Vestibular</button>
+          <button class="chip" aria-pressed="false" data-v="SISU">SISU</button>
+          <button class="chip" aria-pressed="false" data-v="Aprova PR">Aprova PR</button>
+          <button class="chip" aria-pressed="false" data-v="VR Unificado">VR Unificado</button>
+          <button class="chip" aria-pressed="false" data-v="Distância">EaD</button>
+        </div>
+        <div class="bars" id="cota-bars" style="--lbl:170px"></div>
+        <p class="nota" id="cota-nota"></p>
+        <p class="fonte">Fonte: AGDAA56/Proplan, 31/08/2026. Também há ingresso por PDCS – Vaga Inicial (42) e outras formas (70).</p>
+      </div></div>
+      <div class="card reveal"><h3>Estudantes ativos por Centro</h3><div class="body">
+        <div class="legend"><span style="--c:var(--azul)">Presencial</span><span style="--c:var(--laranja)">A distância</span></div>
+        <div class="bars" id="centro-bars" style="--lbl:70px"></div>
+        <p class="nota">Total: <b>12.379</b> (12.123 presenciais e 256 a distância). Passe o cursor sobre a sigla para ver o nome do Centro.</p>
+        <p class="fonte">Fonte: AGDAC97/adaptado, 02/09/2026. CIIA: Ciclo Intercultural de Iniciação Acadêmica; CEN: Central de Salas.</p>
+      </div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card reveal"><h3>Concluintes da graduação</h3><div class="body">
+        <div class="legend"><span style="--c:var(--azul)">Presencial</span><span style="--c:var(--laranja)">A distância</span></div>
+        <div class="cols" id="conc-cols"></div><div class="cols-x" id="conc-x"></div>
+        <p class="fonte">Fonte: AGFOR66, emissão 16/06/2026.</p>
+      </div></div>
+      <div class="card reveal"><h3>Origem dos estudantes ativos</h3><div class="body">
+        <div class="bars" id="orig-bars" style="--lbl:130px"></div>
+        <p class="nota"><b>6.349</b> estudantes ativos (51%) vêm de Londrina.</p>
+        <p class="fonte">Fonte: AGDAC89, 02/09/2026.</p>
+      </div></div>
+    </div>
+
+    <div class="card reveal"><h3>Cursos de graduação por Centro</h3><div class="body">
+      <div class="legend"><span style="--c:var(--azul)">Bacharelado</span><span style="--c:var(--laranja)">Licenciatura</span><span style="--c:var(--verde)">Tecnólogo EaD</span></div>
+      <div class="cols" id="cursos-cols" style="height:190px"></div><div class="cols-x" id="cursos-x"></div>
+      <p class="nota">54 cursos: 38 bacharelados, 15 licenciaturas e 1 tecnólogo a distância (65 contando os turnos).</p>
+      <p class="fonte">Fonte: PROGRAD/DAT, 18/06/2026.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- PÓS -->
+<section class="sec" id="pos">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Pós-graduação</h2><p class="lead">191 cursos ativos em 2026, 6.235 estudantes e 241 novos doutores em 2025.</p></div></div>
+    <div class="grid2">
+      <div class="card reveal"><h3>Estudantes ativos</h3><div class="body">
+        <div class="bars" id="pos-ativos" style="--lbl:170px"></div>
+        <p class="nota">Lato sensu: 3.181 · Stricto sensu: 3.054</p>
+        <p class="fonte">Fonte: APDAC91, 26/08/2026.</p>
+      </div></div>
+      <div class="card reveal"><h3>Cursos ativos 2022–2026</h3><div class="body">
+        <div class="chips" id="poscur" role="group" aria-label="Nível">
+          <button class="chip" aria-pressed="true" data-v="stricto">Stricto sensu</button>
+          <button class="chip" aria-pressed="false" data-v="lato">Lato sensu</button>
+        </div>
+        <div class="legend" id="poscur-leg"></div>
+        <div class="cols" id="poscur-cols" style="height:200px"></div><div class="cols-x" id="poscur-x"></div>
+        <p class="fonte">Fonte: APDAC91, 26/08/2026.</p>
+      </div></div>
+    </div>
+    <div class="card reveal"><h3>Concluintes da pós-graduação</h3><div class="body">
+      <div class="chips" id="posconc" role="group" aria-label="Nível">
+        <button class="chip" aria-pressed="true" data-v="stricto">Stricto sensu</button>
+        <button class="chip" aria-pressed="false" data-v="lato">Lato sensu</button>
+      </div>
+      <div class="legend" id="posconc-leg"></div>
+      <div class="cols" id="posconc-cols"></div><div class="cols-x" id="posconc-x"></div>
+      <p class="fonte">Fonte: APDAC92, 27/05/2026 (alunos regulares; dados em atualização).</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section class="sec alt" id="avaliacoes">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Avaliações externas</h2><p class="lead">Posição da UEL nos principais rankings, no geral e entre as públicas e as estaduais.</p></div></div>
+    <div class="card reveal"><h3>Rankings</h3><div class="body">
+      <div class="chips" id="rk-f" role="group" aria-label="Escopo">
+        <button class="chip" aria-pressed="true" data-v="todos">Todos</button>
+        <button class="chip" aria-pressed="false" data-v="Internacional">Internacionais</button>
+        <button class="chip" aria-pressed="false" data-v="Nacional">Nacionais</button>
+      </div>
+      <div class="tbl-scroll">
+      <table class="t" id="rk-t">
+        <thead>
+          <tr><th rowspan="2">Avaliação</th><th rowspan="2" class="n">Geral</th><th colspan="2" style="text-align:center">Públicas</th><th colspan="2" style="text-align:center">Estaduais</th></tr>
+          <tr><th class="n">Brasil</th><th class="n">PR</th><th class="n">Brasil</th><th class="n">PR</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      </div>
+      <p class="nota">Em verde, as posições de liderança (1º lugar).</p>
+      <div class="grid2" style="margin-top:18px">
+        <div>
+          <h4 style="font-family:var(--cond);text-transform:uppercase;color:var(--azul);margin:0 0 8px">Estadão Guia da Faculdade (2025)</h4>
+          <table class="t">
+            <tbody>
+              <tr><td><span class="stars">★★★★★</span></td><td class="n"><b>11</b> cursos</td></tr>
+              <tr><td><span class="stars">★★★★</span></td><td class="n"><b>38</b> cursos</td></tr>
+              <tr><td><span class="stars">★★★</span></td><td class="n"><b>0</b> cursos</td></tr>
+            </tbody>
+          </table>
+          <p class="nota">Há cursos de graduação que ainda não foram avaliados.</p>
+        </div>
+        <div>
+          <div class="selo"><div class="a">A</div><p><b>Selo Clima Paraná 2025.</b> A UEL recebeu a categoria “A” Mercado Interno no Selo Clima Paraná, que avalia boas práticas ESG de entidades públicas e privadas que atuam no estado.</p></div>
+        </div>
+      </div>
+      <p class="fonte">Fonte: PROPLAN-DAAI, 2021–2025. Ciclo de avaliação.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section class="sec" id="projetos">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Projetos e programas</h2><p class="lead">Ensino, pesquisa e extensão em 2026: 1.960 projetos e 152 programas em execução, com 17.062 participantes.</p></div></div>
+    <div class="grid2">
+      <div class="card reveal"><h3>Em execução</h3><div class="body">
+        <div class="bign">
+          <div><b>1.510</b><span>projetos de pesquisa</span></div>
+          <div><b>407</b><span>projetos de extensão</span></div>
+          <div><b>43</b><span>projetos de ensino</span></div>
+          <div><b>152</b><span>programas de ensino</span></div>
+        </div>
+      </div></div>
+      <div class="card reveal"><h3>Participantes</h3><div class="body">
+        <div class="chips lar" id="proj-f" role="group" aria-label="Área">
+          <button class="chip" aria-pressed="true" data-v="4">Total</button>
+          <button class="chip" aria-pressed="false" data-v="0">Ensino (programas)</button>
+          <button class="chip" aria-pressed="false" data-v="1">Ensino (projetos)</button>
+          <button class="chip" aria-pressed="false" data-v="2">Pesquisa</button>
+          <button class="chip" aria-pressed="false" data-v="3">Extensão</button>
+        </div>
+        <div class="bars" id="proj-bars" style="--lbl:170px"></div>
+        <p class="nota" id="proj-nota"></p>
+        <p class="fonte">Fonte: ENPRO51 (PROGRAD), EXPAR68/67/69/70 (PROEX), CPPR059 (PROPPG), 02/07/2026. NS: nível superior; NM: nível médio.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERNACIONALIZAÇÃO -->
+<section class="sec alt" id="internacionalizacao">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Internacionalização</h2><p class="lead">Mobilidade, cooperação e programas internacionais em 2025.</p></div></div>
+    <div class="grid3 reveal">
+      <div class="card"><h3>UEL como destino</h3><div class="body"><div class="bign">
+        <div><b>90</b><span>estudantes internacionais na graduação</span></div>
+        <div><b>57</b><span>estudantes internacionais na pós-graduação</span></div></div></div></div>
+      <div class="card"><h3>UEL como origem</h3><div class="body"><div class="bign">
+        <div><b>56</b><span>estudantes em mobilidade na graduação</span></div>
+        <div><b>27</b><span>estudantes em mobilidade na pós-graduação</span></div></div></div></div>
+      <div class="card"><h3>Cooperação</h3><div class="body"><div class="bign">
+        <div><b>21</b><span>acordos de cooperação internacional firmados</span></div>
+        <div><b>230</b><span>estudantes em fluxo internacional (entrada e saída)</span></div></div></div></div>
+    </div>
+    <p class="fonte">Fonte: ARI, AGDAC97, APDAC91, AGMAL55 e PROPPG (ref. 2025).</p>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="sec" id="servicos">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Serviços prestados</h2><p class="lead">Órgãos suplementares e de apoio. Clique em um card para ver todos os números.</p></div></div>
+    <div class="svc-tools">
+      <input type="search" id="svc-q" placeholder="Buscar órgão ou serviço (ex.: patentes, cirurgias, refeições)" aria-label="Buscar serviço">
+      <div class="chips" id="svc-f" role="group" aria-label="Tipo de órgão" style="margin:0">
+        <button class="chip" aria-pressed="true" data-v="todos">Todos</button>
+        <button class="chip" aria-pressed="false" data-v="sup">Suplementares</button>
+        <button class="chip" aria-pressed="false" data-v="apoio">De apoio</button>
+      </div>
+    </div>
+    <div class="svc-grid" id="svc-grid"></div>
+    <p class="vazio" id="svc-vazio">Nenhum órgão encontrado para essa busca.</p>
+    <p class="fonte">Fonte: informações coletadas junto aos órgãos suplementares e de apoio (ref. 2025).</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap g">
+    <div>
+      <h3>Expediente</h3>
+      <p>Reitora: <b>Profª. Drª. Andréa Name Colado Simão</b></p>
+      <p>Vice-reitor: <b>Prof. Dr. Miguel Belinati Piccirillo</b></p>
+      <p>Elaboração: Pró-Reitoria de Planejamento / Diretoria de Avaliação e Informação Institucional</p>
+      <p>Direção gráfica: Prof. Dr. Claudio Pereira de Sampaio · Projeto gráfico: Fernando Aquino e Arthur Carvalho · Ilustrações: Fernando Aquino</p>
+    </div>
+    <div>
+      <h3>Sobre esta página</h3>
+      <p>Versão web interativa dos dados publicados no <b>UEL em Dados 2026</b>. Os números reproduzem a publicação oficial; as fontes de cada quadro estão indicadas abaixo dele.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+const fmt = n => n.toLocaleString('pt-BR');
+const pct = (a,b) => (b? (a/b*100):0).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const $ = s => document.querySelector(s);
+const COLS = ['', 'b', 'c', 'd'];
+const CVAR = ['var(--azul)','var(--laranja)','var(--verde)','#9aa7d4'];
+
+/* Barras horizontais: rows = [{l, v:[...], title}] */
+function bars(el, rows, opt={}){
+  const max = opt.max || Math.max(...rows.map(r=>r.v.reduce((a,b)=>a+b,0)),1);
+  const tot = opt.total;
+  el.innerHTML = rows.map(r=>{
+    const s = r.v.reduce((a,b)=>a+b,0);
+    const segs = r.v.map((x,i)=>`<div class="fill ${COLS[i]}" data-w="${x/max*100}" title="${opt.series?opt.series[i]+': ':''}${fmt(x)}"></div>`).join('');
+    const p = tot ? ` <small>(${pct(s,tot)})</small>` : '';
+    return `<div class="bar-row"><div class="lbl"${r.title?` title="${r.title}"`:''}>${r.l}</div><div class="track">${segs}</div><div class="val">${fmt(s)}${p}</div></div>`;
+  }).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+}
+/* Colunas empilhadas: cats, series [[...],[...]] */
+function cols(el, xel, cats, series, names){
+  const sums = cats.map((_,i)=>series.reduce((a,s)=>a+s[i],0));
+  const max = Math.max(...sums)*1.08;
+  el.innerHTML = cats.map((c,i)=>`<div class="col"><div class="stack" style="height:100%;justify-content:flex-start">${series.map((s,k)=>`<div class="seg ${COLS[k]}" data-h="${s[i]/max*100}" title="${names?names[k]+' · ':''}${c}: ${fmt(s[i])}"></div>`).join('')}</div><div class="top" data-h="${sums[i]/max*100}">${fmt(sums[i])}</div></div>`).join('');
+  xel.innerHTML = cats.map(c=>`<div>${c}</div>`).join('');
+  el.querySelectorAll('.top').forEach(t=>t.style.bottom=t.dataset.h+'%');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.seg').forEach(s=>s.style.height=s.dataset.h+'%')));
+}
+function legend(el, names){ el.innerHTML = names.map((n,i)=>`<span style="--c:${CVAR[i]}">${n}</span>`).join(''); }
+function chips(id, cb){
+  const g = document.getElementById(id);
+  g.addEventListener('click', e=>{
+    const b = e.target.closest('.chip'); if(!b) return;
+    g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', c===b));
+    cb(b.dataset.v);
+  });
+  cb(g.querySelector('[aria-pressed="true"]').dataset.v);
+}
+
+/* ---------- SERVIDORES ---------- */
+const SRV = {
+  efetivo:{ series:['Docente','Técnico (campus)','Técnico (HU)'], rows:[
+    ['Doutorado',[1014,23,36]],['Mestrado',[76,55,61]],['Especialização',[12,171,153]],['Graduação',[2,295,410]],
+    ['Ensino médio',[0,372,386]],['Ensino fundamental',[0,42,28]],['Fundamental incompleto',[0,21,9]]]},
+  temporario:{ series:['Docente 20h','Docente 40h','Técnico'], rows:[
+    ['Doutorado',[367,54,4]],['Mestrado',[161,12,4]],['Especialização',[29,0,4]],['Graduação',[0,0,51]],['Ensino médio',[0,0,48]]]}
+};
+chips('srv-vinc', v=>{
+  const d = SRV[v]; legend($('#srv-leg'), d.series);
+  const total = d.rows.reduce((a,r)=>a+r[1].reduce((x,y)=>x+y,0),0);
+  bars($('#srv-bars'), d.rows.map(r=>({l:r[0],v:r[1]})), {series:d.series,total});
+});
+(function(){
+  const el = $('#srv-dr');
+  const data=[['Efetivos',1014,1104],['Temporários',421,623]];
+  el.innerHTML = data.map(d=>`<div class="bar-row"><div class="lbl">${d[0]}</div><div class="track"><div class="fill" data-w="${d[1]/d[2]*100}"></div></div><div class="val">${pct(d[1],d[2])} <small>(${fmt(d[1])} de ${fmt(d[2])})</small></div></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));
+})();
+
+/* ---------- CANDIDATOS ---------- */
+const CAND = {
+  estados:['Paraná','São Paulo','Santa Catarina','Rio Grande do Sul','Outros estados','Não informado'],
+  vest:[12010,3010,223,40,543,0], sisu:[7828,2730,144,53,452,0], prmais:[0,0,0,0,0,2105]
+};
+chips('cand-proc', v=>{
+  let rows, total, nota='';
+  if(v==='total'){
+    rows = CAND.estados.map((e,i)=>({l:e,v:[CAND.vest[i],CAND.sisu[i],CAND.prmais[i]]}));
+    total = 29138; nota='Azul: Vestibular (15.826) · laranja: SISU (11.207) · verde: Paraná Mais (2.105, sem estado informado).';
+  } else {
+    const arr = CAND[v]; rows = CAND.estados.slice(0,5).map((e,i)=>({l:e,v:[arr[i]]}));
+    total = arr.reduce((a,b)=>a+b,0);
+    nota = (v==='vest'?'Vestibular':'SISU')+': '+fmt(total)+' candidatos.';
+  }
+  bars($('#cand-bars'), rows, {total, series: v==='total'?['Vestibular','SISU','Paraná Mais']:null});
+  $('#cand-nota').textContent = nota;
+});
+
+/* ---------- PERFIL INGRESSANTE ---------- */
+const ESC_L = ['Mestrado ou doutorado','Superior','Ensino médio','Ensino fundamental','Sem escolaridade','Não sabe informar'];
+const ESC = {
+  vest:{t:2013,mae:[125,877,666,289,25,31],pai:[113,622,732,363,47,136]},
+  sisu:{t:381,mae:[13,133,158,58,9,10],pai:[14,108,142,79,6,32]},
+  apu:{t:450,mae:[14,146,211,67,3,9],pai:[3,104,197,96,9,41]},
+  vru:{t:155,mae:[5,30,70,39,9,2],pai:[1,16,57,48,13,20]}
+};
+const REN_L = ['Até 1 SM','1 a 3 SM','3 a 5 SM','5 a 7 SM','7 a 10 SM','10 a 15 SM','15 a 20 SM','20 a 25 SM','25 a 30 SM','Mais de 30 SM'];
+const REN = {
+  vest:[118,687,597,251,156,108,62,15,5,14], sisu:[25,143,124,38,30,15,3,1,1,1],
+  apu:[29,216,146,32,22,4,1,0,0,0], vru:[16,91,40,4,4,0,0,0,0,0]
+};
+const FN = {vest:'Vestibular',sisu:'SISU',apu:'Aprova PR',vru:'Vagas remanescentes'};
+let pf='vest', pi='esc';
+function perfil(){
+  const el = $('#perf-bars');
+  if(pi==='esc'){
+    const d = ESC[pf];
+    legend($('#perf-leg'), ['Mãe','Pai']);
+    el.innerHTML = ESC_L.map((l,i)=>`<div class="bar-row"><div class="lbl">${l}</div>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <div class="track" style="height:12px"><div class="fill" data-w="${d.mae[i]/d.t*100}" title="Mãe: ${fmt(d.mae[i])}"></div></div>
+        <div class="track" style="height:12px"><div class="fill b" data-w="${d.pai[i]/d.t*100}" title="Pai: ${fmt(d.pai[i])}"></div></div></div>
+      <div class="val" style="line-height:1.15"><small>${pct(d.mae[i],d.t)}</small><br><small>${pct(d.pai[i],d.t)}</small></div></div>`).join('');
+    const sup = (d.mae[0]+d.mae[1])/d.t*100;
+    $('#perf-nota').textContent = `${FN[pf]}: ${fmt(d.t)} ingressantes. ${sup.toLocaleString('pt-BR',{maximumFractionDigits:1})}% têm mãe com ensino superior ou pós-graduação.`;
+  } else {
+    const d = REN[pf], t = d.reduce((a,b)=>a+b,0), mx = Math.max(...d);
+    $('#perf-leg').innerHTML = '';
+    el.innerHTML = REN_L.map((l,i)=>`<div class="bar-row"><div class="lbl">${l}</div><div class="track"><div class="fill b" data-w="${d[i]/mx*100}"></div></div><div class="val">${fmt(d[i])} <small>(${pct(d[i],t)})</small></div></div>`).join('');
+    const ate3 = (d[0]+d[1])/t*100;
+    $('#perf-nota').textContent = `${FN[pf]}: ${ate3.toLocaleString('pt-BR',{maximumFractionDigits:1})}% dos ingressantes têm renda familiar de até 3 salários-mínimos (SM = R$ 1.621,00).`;
+  }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.fill').forEach(f=>f.style.width=Math.min(+f.dataset.w,100)+'%')));
+}
+chips('perf-forma', v=>{pf=v;perfil();});
+chips('perf-ind', v=>{pi=v;perfil();});
+
+/* ---------- COTAS ---------- */
+const COTA_L = ['Universal','Escola pública','Negro de escola pública','Negro independente do percurso','Pessoas com deficiência'];
+const COTA = {
+  'Vestibular':[1298,385,169,112,49],'SISU':[174,90,68,25,24],'Aprova PR':[0,269,170,0,11],
+  'PDCS – VI':[42,0,0,0,0],'VR Unificado':[72,63,7,10,3],'Outras formas':[70,0,0,0,0],'Distância':[84,28,9,8,3]
+};
+chips('cota-forma', v=>{
+  const arr = v==='todos' ? COTA_L.map((_,i)=>Object.values(COTA).reduce((a,r)=>a+r[i],0)) : COTA[v];
+  const t = arr.reduce((a,b)=>a+b,0);
+  bars($('#cota-bars'), COTA_L.map((l,i)=>({l,v:[arr[i]]})), {total:t});
+  const res = t-arr[0];
+  $('#cota-nota').innerHTML = `${v==='todos'?'Total de ingressantes':(v==='Distância'?'EaD':v)}: <b>${fmt(t)}</b>. Por reserva de vagas: <b>${fmt(res)}</b> (${pct(res,t)}).`;
+});
+
+/* ---------- CENTROS ---------- */
+const CENTROS = [
+  ['CESA',2884,139,'Centro de Estudos Sociais Aplicados'],['CECA',1743,0,'Centro de Educação, Comunicação e Artes'],
+  ['CCS',1713,0,'Centro de Ciências da Saúde'],['CLCH',1267,0,'Centro de Letras e Ciências Humanas'],
+  ['CCE',1112,117,'Centro de Ciências Exatas'],['CCA',957,0,'Centro de Ciências Agrárias'],
+  ['CTU',905,0,'Centro de Tecnologia e Urbanismo'],['CCB',805,0,'Centro de Ciências Biológicas'],
+  ['CEFE',683,0,'Centro de Educação Física e Esporte'],['CEN',43,0,'Central de Salas'],['CIIA',11,0,'Ciclo Intercultural de Iniciação Acadêmica']
+];
+bars($('#centro-bars'), CENTROS.map(c=>({l:c[0],v:[c[1],c[2]],title:c[3]})), {total:12379, series:['Presencial','A distância']});
+
+/* ---------- CONCLUINTES ---------- */
+cols($('#conc-cols'), $('#conc-x'), ['2021','2022','2023','2024','2025'], [[1903,2057,2023,1949,2122],[64,2,0,42,2]], ['Presencial','A distância']);
+
+/* ---------- ORIGEM ---------- */
+bars($('#orig-bars'), [['Paraná',9937],['São Paulo',1283],['Outras localidades',153],['Santa Catarina',38],['Rio Grande do Sul',11],['Não informado',957]].map(r=>({l:r[0],v:[r[1]]})), {total:12379});
+
+/* ---------- CURSOS POR CENTRO ---------- */
+const CC = ['CCA','CCB','CCE','CCS','CECA','CEFE','CESA','CLCH','CTU'];
+cols($('#cursos-cols'), $('#cursos-x'), CC, [[3,3,7,6,7,1,6,2,3],[0,1,4,0,3,1,0,6,0],[0,0,0,0,0,0,1,0,0]], ['Bacharelado','Licenciatura','Tecnólogo EaD']);
+
+/* ---------- PÓS ---------- */
+bars($('#pos-ativos'), [['Mestrado',[1690]],['Especialização',[1599]],['Doutorado',[1228]],['Especialização EaD',[1064]],['Residência',[518]],['Mestrado profissional',[136]]].map(r=>({l:r[0],v:r[1]})), {total:6235});
+const ANOS_C = ['2022','2023','2024','2025','2026'];
+const POSCUR = {
+  stricto:{n:['Doutorado','Mestrado'],s:[[32,31,33,33,33],[47,49,47,48,48]]},
+  lato:{n:['Especialização','Especialização EaD','Residência'],s:[[38,37,37,35,33],[2,3,3,6,9],[72,65,69,68,68]]}
+};
+chips('poscur', v=>{const d=POSCUR[v]; legend($('#poscur-leg'), d.n); cols($('#poscur-cols'), $('#poscur-x'), ANOS_C, d.s, d.n);});
+const ANOS_P = ['2021','2022','2023','2024','2025'];
+const POSCONC = {
+  stricto:{n:['Doutorado','Mestrado','Mestrado profissional'],s:[[192,206,220,222,241],[468,396,421,374,357],[42,31,41,29,19]]},
+  lato:{n:['Especialização','Residência','Especialização EaD'],s:[[784,515,561,483,677],[192,206,197,186,188],[71,68,81,0,452]]}
+};
+chips('posconc', v=>{const d=POSCONC[v]; legend($('#posconc-leg'), d.n); cols($('#posconc-cols'), $('#posconc-x'), ANOS_P, d.s, d.n);});
+
+/* ---------- RANKINGS ---------- */
+const RK = [
+  ['Internacional','QS World University Rankings (2025)','1401+','29º','2º','5º','1º'],
+  ['Internacional','QS Latin America University Rankings (2026)','123+','30º','4º','6º','2º'],
+  ['Internacional','QS World University Rankings: Sustainability (2026)','1151–1200','24º','2º','4º','2º'],
+  ['Internacional','Times Higher Education: World (2027)','1800+','13º','2º','2º','1º'],
+  ['Internacional','Times Higher Education: Latin America (2026)','51º','24º','3º','6º','2º'],
+  ['Internacional','Times Higher Education Impact Rankings (2026)','401–600','3º','1º','1º','1º'],
+  ['Nacional','Índice Geral de Cursos – IGC/MEC/INEP (2023)','77º','37º','4º','11º','3º'],
+  ['Nacional','Ranking Universitário Folha – RUF (2024)','27º','25º','3º','6º','2º']
+];
+chips('rk-f', v=>{
+  const rows = RK.filter(r=>v==='todos'||r[0]===v);
+  let html='', g='';
+  rows.forEach(r=>{
+    if(r[0]!==g){g=r[0]; html+=`<tr class="grp"><td colspan="6">${g}</td></tr>`;}
+    html+=`<tr><td>${r[1]}</td><td class="n">${r[2]}</td>${r.slice(3).map(x=>`<td class="n"><span class="rk-pos${x==='1º'?' top':''}">${x}</span></td>`).join('')}</tr>`;
+  });
+  $('#rk-t tbody').innerHTML = html;
+});
+
+/* ---------- PROJETOS ---------- */
+const PART_L = ['Alunos de graduação','Alunos de pós-graduação','Docentes','Agentes universitários NS','Agentes universitários NM','Outros'];
+const PART = [[2670,292,2446,5420,10828],[6,23,2316,429,2774],[445,94,876,969,2384],[24,3,5,44,76],[36,0,3,36,75],[102,4,583,236,925]];
+const PART_T = [3283,416,6229,7134,17062];
+const PART_N = ['Ensino (programas)','Ensino (projetos)','Pesquisa','Extensão','Total'];
+chips('proj-f', v=>{
+  const k=+v;
+  bars($('#proj-bars'), PART_L.map((l,i)=>({l,v:[PART[i][k]]})), {total:PART_T[k]});
+  $('#proj-nota').innerHTML = `${PART_N[k]}: <b>${fmt(PART_T[k])}</b> participantes.`;
+});
+
+/* ---------- SERVIÇOS ---------- */
+const S = (n,l)=>[n,l];
+const SVC = [
+ {t:'sup',n:'HU – Hospital Universitário',d:S(305379,'pacientes atendidos'),i:[S(22754,'internações'),S(16588,'cirurgias'),S(21958,'procedimentos cirúrgicos'),S(438,'leitos'),'Pronto Socorro',S(82418,'atendimentos'),'Urgência e Emergência',S(40799,'atendimentos')]},
+ {t:'sup',n:'Clínica Odontológica',d:S(352145,'procedimentos ambulatoriais'),i:[S(168451,'atendimentos/pacientes'),S(179932,'atendimentos/retornos'),S(136811,'procedimentos coletivos'),S(35539,'atendimentos no Pronto Socorro Odontológico'),S(18440,'procedimentos no Centro de Especialidades Odontológicas')]},
+ {t:'sup',n:'Farmácia Universitária',d:S(767768,'medicamentos fornecidos'),i:[S(15732,'atendimentos'),S(1625,'atendimentos de serviços farmacêuticos')]},
+ {t:'sup',n:'Bebê Clínica',d:S(53000,'procedimentos (pronto-socorro e outros programas)'),i:['Pronto Socorro',S(10500,'procedimentos'),S(1100,'atendimentos'),'Outros programas',S(42500,'procedimentos'),S(4500,'atendimentos')]},
+ {t:'sup',n:'HV – Hospital Veterinário',d:S(12735,'atendimentos (consultas novas e retornos)'),i:[S(10379,'diárias de internamento'),S(58330,'exames de laboratório'),S(983,'procedimentos'),S(798,'cirurgias'),S(44,'projetos de pesquisa')]},
+ {t:'sup',n:'Clínica Psicológica',d:S(3552,'atendimentos individuais'),i:[S(383,'atendimentos em grupo'),S(103,'plantões psicológicos'),S(230,'avaliações psicológicas')]},
+ {t:'sup',n:'EAAJ – Escritório de Aplicação de Assuntos Jurídicos',d:S(2665,'casos novos atendidos'),i:[S(4657,'atendimentos de retorno de clientes'),S(2881,'casos encerrados'),S(1982,'casos ajuizados'),S(1142,'consultas e orientações'),S(1188,'audiências realizadas'),S(23435,'despachos judiciais cumpridos'),S(3053,'tiragens realizadas')]},
+ {t:'sup',n:'Escritório de Aplicação de Assuntos Socioeconômicos',d:null,i:['Em processo de reestruturação']},
+ {t:'sup',n:'Colégio Aplicação',d:S(1323,'alunos no ensino fundamental e médio'),i:[S(206,'alunos no técnico em enfermagem')]},
+ {t:'sup',n:'Casa de Cultura',d:S(295,'atividades de cinema, artes visuais e artes cênicas'),i:[S(76,'apresentações da OSUEL, coros e música'),S(80,'atividades formativas'),S(127,'eventos no Cine Teatro Universitário Ouro Verde')]},
+ {t:'sup',n:'Museu de Ciências e Tecnologia de Londrina',d:S(40000,'alunos atendidos no Paraná Faz Ciência'),i:[S(4303,'atendimentos'),S(14561,'atendimentos em ciência e tecnologia'),S(5000,'alunos atendidos nas Feiras de Inovação das Ciências e Engenharias (FICiências)')]},
+ {t:'sup',n:'Museu Pe. Carlos Weiss',d:S(2667,'visitantes individuais'),i:[S(1677,'visitantes em público escolar ou grupos'),S(47,'escolas'),S(10,'países visitantes')]},
+ {t:'sup',n:'Fazenda Escola',d:S(1470,'horas-aula em atividades acadêmicas'),i:[S(39,'projetos e experimentos de pesquisa'),S(450,'toneladas de produção para consumo do rebanho da FAZESC')]},
+ {t:'sup',n:'Rádio UEL FM',d:S(121328,'arquivos musicais'),i:[S(98334,'arquivos digitais'),S(9012,'discos de vinil'),S(15478,'CDs'),S(47,'programas musicais')]},
+ {t:'sup',n:'TV UEL – Televisão Cultural e Educativa',d:S(192,'matérias produzidas'),i:[S(167,'matérias jornalísticas'),S(26,'reportagens factuais e features para a RTVE'),S(43,'Acadêmicas Web – TV Abrangência')]},
+ {t:'apoio',n:'AINTEC – Agência de Inovação Tecnológica',d:S(21,'patentes depositadas com titularidade da UEL'),i:['Propriedade intelectual UEL',S(5,'patentes concedidas'),S(3,'pedidos de registro de programa de computador'),S(2,'pedidos de registro de marca'),S(4,'acordos de cooperação'),'Serviços para a comunidade externa',S(1,'licenciamento'),S(3,'protocolos de intenção'),S(2,'pedidos de registro de marca'),S(50,'serviços técnicos e laboratoriais')]},
+ {t:'apoio',n:'SEBEC – Serviço de Bem-Estar à Comunidade',d:S(573392,'refeições no RU'),i:[S(54000,'créditos de refeição com subsídio ampliado no RU'),S(8244,'bolsas auxílio para a graduação por ano'),S(6267,'análises nas seleções socioeconômicas'),S(4528,'benefícios concedidos à comunidade interna'),S(1553,'benefícios concedidos à comunidade externa'),S(4741,'atendimentos sociais e procedimentos'),S(1720,'atendimentos psicológicos individuais ou em grupo'),S(8345,'procedimentos de engenharia e segurança do trabalho'),S(4104,'atendimentos de medicina do trabalho'),S(5763,'procedimentos de enfermagem do trabalho'),S(509,'atendimentos de nutrição'),S(87,'atividades socioeducativas de serviço social e psicologia')]},
+ {t:'apoio',n:'BC – Biblioteca Central',d:S(143548,'usuários frequentes'),i:['Livros',S(201633,'títulos'),S(331230,'exemplares'),'Periódicos',S(4193,'títulos'),S(352365,'fascículos')]},
+ {t:'apoio',n:'EDUEL – Editora da UEL',d:S(810,'livros publicados desde 1996'),i:[S(16,'livros impressos no ano'),S(15,'livros digitais no ano'),'Catálogo ativo',S(481,'títulos impressos'),S(420,'títulos em e-book')]},
+ {t:'apoio',n:'LABTED – Laboratório de Tecnologia Educacional',d:S(517,'atendimentos on-line e presenciais'),i:[S(12,'apoios e promoções'),S(138,'produções realizadas'),'Núcleo de Educação a Distância',S(1257,'atendimentos'),S(485,'alunos de graduação EaD'),S(642,'alunos de especialização EaD')]},
+ {t:'apoio',n:'SAUEL – Sistema de Arquivos da UEL',d:S(107321,'documentos físicos digitalizados'),i:[S(9282,'processos de cidadãos tramitados'),S(2729,'atendimentos e suportes técnicos ao e-Protocolo'),S(12652,'cartas e encomendas controladas'),'Processos arquivados (digitais)',S(3216,'na Divisão de Arquivo Intermediário'),S(1811,'na Divisão de Arquivo Permanente'),'Processos arquivados (físicos)',S(3280,'caixas na Divisão de Arquivo Intermediário')]}
+];
+const grid = $('#svc-grid');
+grid.innerHTML = SVC.map((s,k)=>{
+  const txt = (s.n+' '+(s.d?s.d[1]:'')+' '+s.i.map(x=>Array.isArray(x)?x[1]:x).join(' ')).toLowerCase();
+  const items = s.i.map(x=>Array.isArray(x)?`<li><b>${fmt(x[0])}</b> ${x[1]}</li>`:`<li class="sub">${x}</li>`).join('');
+  const dest = s.d?`<div class="dest">${fmt(s.d[0])}</div><div class="dest-l">${s.d[1]}</div>`:`<div class="dest-l">Em processo de reestruturação</div>`;
+  return `<article class="svc ${s.t==='apoio'?'apoio':''}" data-t="${s.t}" data-q="${txt.normalize('NFD').replace(/[̀-ͯ]/g,'')}">
+    <button aria-expanded="false" aria-controls="svc-${k}"><div class="tipo">${s.t==='apoio'?'Órgão de apoio':'Órgão suplementar'}</div><h4>${s.n}</h4>${dest}${s.d?'<div class="mais">Ver todos os números +</div>':''}</button>
+    ${s.d?`<ul id="svc-${k}">${items}</ul>`:''}</article>`;
+}).join('');
+grid.addEventListener('click', e=>{
+  const b = e.target.closest('.svc button'); if(!b) return;
+  const a = b.parentElement; if(!a.querySelector('ul')) return;
+  const open = a.classList.toggle('open'); b.setAttribute('aria-expanded',open);
+  b.querySelector('.mais').textContent = open?'Fechar −':'Ver todos os números +';
+});
+let sf='todos';
+function svcFilter(){
+  const q = $('#svc-q').value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+  let n=0;
+  grid.querySelectorAll('.svc').forEach(a=>{
+    const ok = (sf==='todos'||a.dataset.t===sf) && (!q||a.dataset.q.includes(q));
+    a.style.display = ok?'':'none'; if(ok) n++;
+    if(ok && q && a.querySelector('ul') && !a.classList.contains('open')) a.querySelector('button').click();
+  });
+  $('#svc-vazio').style.display = n?'none':'block';
+}
+$('#svc-q').addEventListener('input', svcFilter);
+chips('svc-f', v=>{sf=v; svcFilter();});
+
+/* ---------- CONTADORES, REVEAL, MENU ATIVO ---------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el){
+  const end = +el.dataset.count;
+  if(reduce){el.textContent=fmt(end);return;}
+  const t0 = performance.now(), dur=1400;
+  (function tick(t){const p=Math.min((t-t0)/dur,1), e=1-Math.pow(1-p,3); el.textContent=fmt(Math.round(end*e)); if(p<1) requestAnimationFrame(tick);})(t0);
+}
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  if(e.target.dataset.count) countUp(e.target); else e.target.classList.add('on');
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('[data-count],.reveal').forEach(el=>io.observe(el));
+
+const links = [...document.querySelectorAll('#menu a')];
+const secs = links.map(a=>document.querySelector(a.getAttribute('href')));
+const so = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    links.forEach(a=>a.classList.toggle('ativo', a.getAttribute('href')==='#'+e.target.id));
+    const act = document.querySelector('#menu a.ativo'); if(act){const ul=act.closest('ul'); ul.scrollTo({left:act.offsetLeft-ul.clientWidth/2+act.clientWidth/2,behavior:'smooth'});}
+  }
+}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>s&&so.observe(s));
+})();
+</script>
+</body>
+</html>
