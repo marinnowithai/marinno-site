@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reforma da cozinha</title>
+<meta name="claude:search" content="Planejador de uma reforma de cozinha e área de serviço em apartamento: gráfico de Gantt por prestador que se recalcula quando se digita o prazo de cada etapa, tabela de custos previstos e reais com status, e checklist do que fazer antes da obra. Tem botão para gerar PDF e para baixar ou carregar um backup dos dados. Tons de madeira, granito e concreto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3efe9,#1b1917);--ink:light-dark(#26221f,#eee8e0);--mute:light-dark(#6d655d,#a89f95);--line:light-dark(#ddd5ca,#35312d);--card:light-dark(#fff,#24211e);--wood:#a8763f;--stone:#7d7873;--mason:light-dark(#4a4540,#bdb5ab);--elec:#e3a13a;--paint:#7f9ea1;--acc:#e3a13a;--bad:#c0392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;font-weight:700}
+h2{font-size:24px;line-height:1.15;margin:0 0 6px}
+h2+p.hint{margin:0 0 14px;color:var(--mute);font-size:15px}
+p{margin:0}
+.scroll{overflow-x:auto}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+input,select{font-size:16px;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:var(--bg)}
+.top .sub{color:color-mix(in srgb,var(--bg) 72%,transparent);max-width:64ch}
+.figs{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:22px}
+.fig b{display:block;font-size:clamp(30px,5vw,44px);line-height:1;font-weight:700}
+.fig b.hi{color:var(--acc)}
+.fig span{font-size:14px;color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.ctr{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:end}
+.ctr label{display:grid;gap:4px;font-size:14px;color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.ctr input{width:auto;background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent);min-height:44px}
+.ctr button{background:var(--bg);color:var(--ink);border:0;font-weight:600}
+.ctr button.ghost{background:transparent;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);font-weight:500}
+#msg{font-size:14px;color:var(--acc);min-height:1.4em;margin-top:8px}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <h1>Reforma da cozinha e área de serviço</h1>
+  <p class="sub">Com retirada do piso. Dias úteis de segunda a sexta, sem feriados nacionais, Carnaval e o aniversário de Londrina. Digite nas tabelas os prazos que os prestadores derem e o cronograma todo se ajusta.</p>
+  <div class="figs">
+   <div class="fig"><b class="hi" id="fWork"></b><span>cozinha funcionando</span></div>
+   <div class="fig"><b id="fEnd"></b><span>obra concluída</span></div>
+   <div class="fig"><b id="fWeeks"></b><span>de obra</span></div>
+   <div class="fig"><b id="fCost"></b><span>custo previsto com reserva</span></div>
+  </div>
+  <div class="ctr noprint">
+   <label>Início da obra<input type="date" id="inicio"></label>
+   <label>Folga entre prestadores (dias úteis)<input type="number" id="gap" min="0" max="10" style="width:90px"></label>
+   <button id="bPdf">Gerar PDF</button>
+   <button class="ghost" id="bExp">Baixar backup</button>
+   <button class="ghost" id="bImp">Carregar backup</button>
+   <button class="ghost" id="bReset">Restaurar padrão</button>
+   <input type="file" id="fImp" accept="application/json,.json" hidden>
+  </div>
+  <p id="msg" class="noprint" role="status"></p>
+  <p class="sub noprint" style="font-size:14px">Salvo automaticamente neste aparelho.</p>
+ </div>
+</header>
+
+<style>
+.gantt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 18px}
+.g{min-width:680px}
+.gr{display:grid;grid-template-columns:210px minmax(0,1fr);align-items:center;min-height:40px;border-bottom:1px solid var(--line)}
+.gr:last-child{border-bottom:0}
+.gl{font-size:14px;line-height:1.25;padding-right:10px}
+.gl small{display:block;color:var(--mute);font-size:13px}
+.gl .ok{color:var(--paint);font-weight:700}
+.gt{position:relative;height:40px}
+.gh .gt{height:34px}
+.wk{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line);font-size:13px;color:var(--mute);padding-left:4px;white-space:nowrap}
+.bar{position:absolute;top:9px;height:22px;border-radius:5px}
+.bar.fab{background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgb(255 255 255/.35) 5px 9px)}
+.bar.todo{opacity:.55}
+.bar.prog{outline:3px solid var(--acc);outline-offset:1px}
+.bar.bad{outline:3px solid var(--bad);outline-offset:1px}
+.dia{position:absolute;top:11px;width:18px;height:18px;transform:translateX(-9px) rotate(45deg);border-radius:3px;background:var(--card);border:2px solid var(--ink)}
+.dia.hi{background:var(--acc)}
+.dl{position:absolute;top:10px;font-size:13px;white-space:nowrap;padding-left:12px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--mute)}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2>Cronograma</h2>
+  <p class="hint">Barras claras ainda não começaram; contorno amarelo está em andamento; contorno vermelho é data combinada antes de a etapa anterior terminar.</p>
+  <div class="gantt scroll"><div class="g" id="g"></div></div>
+  <div class="leg">
+   <span><i style="background:var(--mason)"></i>Pedreiro (inclui hidráulica)</span>
+   <span><i style="background:var(--elec)"></i>Eletricista</span>
+   <span><i style="background:var(--paint)"></i>Pintor</span>
+   <span><i style="background:var(--stone)"></i>Pedra</span>
+   <span><i style="background:var(--wood)"></i>Marcenaria</span>
+   <span><i style="background:var(--stone);background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgb(255 255 255/.4) 5px 9px)"></i>Fabricação fora da obra</span>
+  </div>
+ </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n{white-space:nowrap}
+td small{display:block;color:var(--mute);font-size:13px}
+.num{text-align:right}
+td input.num{text-align:right}
+.w70{width:76px}
+tfoot td{font-weight:700;border-bottom:0}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--line)}
+.warn{color:var(--bad);font-size:13px;display:block}
+.del{min-height:36px;padding:0 10px;font-size:14px}
+tr.grp td{font-weight:700;padding-top:18px;font-size:15px}
+#tCu td:first-child{width:36%}#tCu td:nth-child(2),#tCu td:nth-child(3){width:120px}#tCu td:nth-child(4){width:120px}td.ref{font-size:14px;width:170px}td.ref a{color:inherit;overflow-wrap:anywhere}
+@media(max-width:700px){.stack tr.grp td{padding-inline-start:0}.stack tr.grp td::before{display:none}}
+@media(max-width:600px){.g{min-width:560px}.gr{grid-template-columns:140px minmax(0,1fr)}}
+@media(max-width:700px){
+ table{font-size:15px}.stack thead{display:none}
+ .stack tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+ .stack td{display:block;padding:0;border:0;width:auto!important;max-width:none}
+ .stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+ .stack td.full{grid-column:1/-1}.stack td.full::before{display:none}
+ .stack td.wide{grid-column:1/-1}
+ .stack td:empty{display:none}
+ .stack tr.grp{padding:16px 0 4px}.stack tr.grp td{font-size:17px}
+ .stack td.num{text-align:left}.stack input.num{text-align:left}
+ .stack .del{min-height:32px;font-size:13px;float:right}
+ .stack tfoot tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:0;padding:6px 0}
+ .stack tfoot td:first-child{grid-column:1/-1}.stack tfoot td:first-child::before{display:none}
+ .w70{width:100%}
+}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Etapas</h2>
+  <p class="hint">Prazo em dias úteis. Se o prestador já marcou um dia para começar, preencha "início combinado".</p>
+  <table class="stack" id="tEt"><thead><tr><th>Etapa</th><th>Prazo (dias úteis)</th><th>Início combinado</th><th>Início</th><th>Fim</th><th>Status</th></tr></thead><tbody></tbody></table>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Custos</h2>
+  <p class="hint">Previsto traz os orçamentos que vocês já têm; onde a referência diz "estimativa", é ordem de grandeza até chegar a cotação. Só o porcelanato está comprado.</p>
+  <table class="stack" id="tCu"><thead><tr><th>Item</th><th>Previsto (R$)</th><th>Real ou cotado (R$)</th><th>Status</th><th>Referência</th><th></th></tr></thead><tbody></tbody>
+   <tfoot>
+    <tr><td>Subtotal</td><td class="num" id="sPrev" data-l="Previsto"></td><td class="num" id="sReal" data-l="Real ou cotado"></td><td id="sPago" data-l="Já pago"></td><td></td><td></td></tr>
+    <tr><td>Reserva de <input type="number" id="res" min="0" max="50" class="w70" style="display:inline-block;width:70px"> %</td><td class="num" id="rPrev" data-l="Previsto"></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Total com reserva</td><td class="num" id="tPrev" data-l="Previsto"></td><td></td><td></td><td></td><td></td></tr>
+   </tfoot>
+  </table>
+  <p style="margin-top:12px" class="noprint"><button id="bAdd">Adicionar item</button></p>
+ </div>
+</section>
+
+<style>
+ul.pre{list-style:none;margin:0;padding:0}
+ul.pre li{display:grid;grid-template-columns:28px 92px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.pre input{width:22px;height:22px;min-height:0}
+ul.pre b{font-size:17px}
+.note{font-size:15px;color:var(--mute);margin-top:18px;max-width:72ch}
+@media print{
+ .noprint,.del,#bAdd{display:none!important}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;color:#222;font-size:12px}
+ .band{padding:14px 0}
+ .g{min-width:0}.scroll{overflow:visible}
+ input,select{border:0;padding:0;min-height:0;background:none;appearance:none;-webkit-appearance:none}
+ tr,.gr,li{break-inside:avoid}
+ section{break-inside:auto}
+}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Antes de começar</h2>
+  <ul class="pre" id="pre"></ul>
+  <p class="note">A fabricação da marcenaria costuma ser o gargalo: ela só cabe no prazo se o marceneiro medir logo depois do piso. Antes de o pedreiro fechar os rasgos, fotografar as paredes com trena aparecendo, para o marmorista não furar canos ao fixar as mãos-francesas. Tudo o que é digitado fica salvo sozinho neste aparelho e neste navegador, e reaparece na próxima vez que a página for aberta nele. Para passar os dados a outro aparelho, use "Baixar backup" aqui e "Carregar backup" lá.</p>
+ </div>
+</section>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const HOL=['2027-01-01','2027-02-08','2027-02-09','2027-03-26','2027-04-21','2027-05-01','2027-05-27','2027-09-07','2027-10-12','2027-11-02','2027-11-15','2027-11-20','2027-12-10','2027-12-25'];
+const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const work=d=>d.getDay()%6!==0&&!HOL.includes(key(d));
+const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const nextWork=d=>{let x=new Date(d);while(!work(x))x=plus(x,1);return x};
+const afterN=(d,n)=>{let x=new Date(d);for(let i=0;i<n;i++){x=plus(x,1);while(!work(x))x=plus(x,1)}return x};
+const WD=['dom','seg','ter','qua','qui','sex','sáb'];
+const fmt=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+const fmtL=d=>fmt(d)+' '+WD[d.getDay()];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const num=s=>{s=String(s??'').trim();if(!s)return 0;s=s.replace(/[^\d,.-]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/\.\d{3}$/.test(s))s=s.replace(/\./g,'');return parseFloat(s)||0};
+
+const TASKS=[
+ {id:'p1',n:'Pedreiro abre',sub:'Retira bancadas e piso, rasgos, dente, hidráulica, entulho',c:'mason',d:11,dep:[]},
+ {id:'e1',n:'Eletricista',sub:'Parte embutida: circuitos, conduítes, caixas, pontos de luz',c:'elec',d:2,dep:['p1'],gap:1},
+ {id:'p2',n:'Pedreiro fecha',sub:'Teste de pressão, fecha rasgos, contrapiso, porcelanato, rejunte',c:'mason',d:10,dep:['e1'],gap:1},
+ {id:'med',n:'Medição',sub:'Marceneiro e marmorista medem',ms:1,dep:['p2']},
+ {id:'pf',n:'Pedra em fabricação',sub:'Cuba e cooktop já comprados',c:'stone',fab:1,d:10,dep:['med']},
+ {id:'mf',n:'Marcenaria em fabricação',sub:'Começa logo após a medição',c:'wood',fab:1,d:25,dep:['med']},
+ {id:'pi1',n:'Pintor',sub:'Primer, massa, lixa',c:'paint',d:10,dep:['p2'],gap:1},
+ {id:'pd',n:'Pedra instalada',sub:'Com mãos-francesas',c:'stone',d:1,dep:['pi1','pf'],gap:1},
+ {id:'lg',n:'Ligações',sub:'Cuba, torneira e cooktop',c:'mason',d:1,dep:['pd']},
+ {id:'ok',n:'Cozinha funcionando',ms:1,hi:1,dep:['lg']},
+ {id:'pi2',n:'Pintor',sub:'Duas demãos de tinta',c:'paint',d:4,dep:['lg'],gap:1},
+ {id:'mi',n:'Marcenaria instalada',sub:'Armários base e aéreos',c:'wood',d:3,dep:['pi2','mf'],gap:1},
+ {id:'lf',n:'Ligações finais',sub:'Forno, lava-louças, lava e seca, depurador, luminárias, LED',c:'elec',d:2,dep:['mi'],gap:1},
+ {id:'pi3',n:'Pintor',sub:'Demão final e retoques',c:'paint',d:2,dep:['lf'],gap:1},
+ {id:'fim',n:'Obra concluída',ms:1,hi:1,dep:['pi3']}
+];
+const U='https://';
+const COSTS=[
+ ['Acabamentos e materiais'],
+ ['Armários (marcenaria)',14980,'cotado','Toninho'],
+ ['Bancadas Siena com mãos-francesas',4930,'cotado','Império do Mármore · outras: IBI Marmoraria R$ 9.685; TS Mármores e Granitos R$ 9.905'],
+ ['Porcelanato','','comprado',''],
+ ['Argamassa, rejunte e material de contrapiso',700,'a cotar','estimativa'],
+ ['Material hidráulico (tubos, conexões, registros)',600,'a cotar','estimativa'],
+ ['Material elétrico (cabos, disjuntores, tomadas, conduítes)',1200,'a cotar','estimativa'],
+ ['Tinta, massa e primer',700,'a cotar','estimativa'],
+ ['Cuba da cozinha Tramontina Aria Maxi 40',350.55,'cotado',U+'www.tramontina.com.br/cuba-de-embutir-ou-sobrepor-tramontina-tramontina-aria-maxi-40-bs-em-aco-inox-escovado-40x40-cm/94029102.html'],
+ ['Tanque Tramontina Hera Compact',331.55,'cotado',U+'www.tramontina.com.br/tanque-de-encaixe-tramontina-hera-compact-25l-em-aco-inox-escovado-40x40-cm/94403107.html'],
+ ['Torneira gourmet da pia',900,'cotado',U+'www.torneiraonline.com.br/products/torneira-gourmet-c-filtro-360'],
+ ['Torneira do tanque',64.71,'cotado',U+'www.atualmetais.com.br/torneira-gourmet-flexivel-de-parede-preta-2-jatos-1167conepreto-c70'],
+ ['Iluminação'],
+ ['Iluminação de teto da cozinha',400,'a cotar','estimativa'],
+ ['Iluminação de teto da área de serviço',200,'a cotar','estimativa'],
+ ['Fita de LED sob os armários (cozinha e área), perfil e driver',450,'a cotar','estimativa'],
+ ['Profissionais'],
+ ['Pedreiro (inclui hidráulica)',2100,'cotado','Adivaldo'],
+ ['Eletricista (mão de obra)',1800,'a cotar','estimativa'],
+ ['Pintor',3500,'cotado','Luciano Santos'],
+ ['Arquiteta','','a cotar',''],
+ ['Tamponamento do gás',350,'a cotar','estimativa'],
+ ['Remoção de entulho',600,'a cotar','estimativa'],
+ ['Eletrodomésticos'],
+ ['Cooktop de indução Fischer 4 bocas',1234,'cotado','Mercado Livre · outras: Electrolux IE4TW R$ 1.424; Electrolux IE60P R$ 2.599'],
+ ['Forno elétrico de embutir Fischer Infinity 78 L',2308,'cotado','Mercado Livre · outra: Electrolux OE8EA 80 L R$ 1.849'],
+ ['Depurador Electrolux 60 cm',521,'cotado',U+'loja.electrolux.com.br/depurador-de-ar-electrolux-60cm-preto-alto-poder-de-succao--luz-led-e-filtragem-dupla-de6sb/p'],
+ ['Lava-louças Electrolux 8 serviços',1949,'cotado','Electrolux · outra: Midea 8 serviços R$ 1.899'],
+ ['Lava e seca Midea 11 kg',2790,'cotado',U+'www.casasbahia.com.br/lava-e-seca-midea-11kg-inverter-ciclo-pets-mfa01d110b-16-programas-branca/p/1582625547']
+];
+const PRE=[
+ {id:'ag',t:'Fechar a agenda de pedreiro, eletricista, pintor, marmorista e marceneiro',off:'s',d:-10},
+ {id:'ql',t:'Eletricista avaliar se quadro e entrada aguentam cooktop de indução, forno e lava-louças',off:'s',d:-10},
+ {id:'mt',t:'Comprar material de hidráulica e elétrica da primeira etapa',off:'s',d:-3},
+ {id:'eq',t:'Comprar cooktop, cuba, torneira, forno, lava-louças e depurador (medidas para pedra e marcenaria)',off:'m',d:-1},
+ {id:'ft',t:'Fotografar as paredes com trena antes de fechar os rasgos',off:'f',d:0}
+];
+const ST_ET=['a fazer','em andamento','pronto'];
+const ST_CU=['a cotar','cotado','comprado','pago'];
+
+const LS='reforma-cozinha1-v2';const GRP=['Acabamentos e materiais','Iluminação','Profissionais','Eletrodomésticos','Outros'];
+const def=()=>({inicio:'2027-01-18',gap:1,res:12,t:Object.fromEntries(TASKS.filter(t=>!t.ms).map(t=>[t.id,{d:t.d,fix:'',st:'a fazer'}])),c:(()=>{let g='';const o=[];COSTS.forEach((c,i)=>{if(c.length===1){g=c[0];return}const[rf,...al]=String(c[3]).split(' · ');o.push({id:'c'+i,g,item:c[0],prev:c[1]===''?'':String(c[1]).replace('.',','),real:'',st:c[2],ref:rf,alt:al.join(' ')})});return o})(),pre:{}});
+let st;
+try{st=JSON.parse(localStorage.getItem(LS))}catch(e){}
+st=Object.assign(def(),window.claude?.hot?.data?.st||st||{});
+for(const t of TASKS)if(!t.ms&&!st.t[t.id])st.t[t.id]={d:t.d,fix:'',st:'a fazer'};
+window.claude?.hot?.snapshot?.(()=>({st}));
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
+const $=i=>document.getElementById(i);
+const msg=t=>{$('msg').textContent=t;clearTimeout(msg.h);msg.h=setTimeout(()=>$('msg').textContent='',6000)};
+
+function plan(){
+ const r={},T0=D(st.inicio||'2027-01-18'),gm=Math.max(0,parseInt(st.gap)||0);
+ for(const t of TASKS){
+  const u=st.t[t.id]||{};let base;
+  if(!t.dep.length)base=nextWork(T0);
+  else{const last=new Date(Math.max(...t.dep.map(i=>r[i].e)));base=t.hi?last:afterN(last,t.ms?1:1+(t.gap?gm:0))}
+  let s=base,bad=false;
+  if(u.fix){s=nextWork(D(u.fix));bad=s<base}
+  const du=t.ms?0:Math.max(1,parseInt(u.d)||1);
+  r[t.id]={...t,s,e:t.ms?s:afterN(s,du-1),du,bad,stat:u.st||'a fazer'};
+ }
+ return r;
+}
+
+function buildEt(){
+ $('tEt').tBodies[0].innerHTML=TASKS.map(t=>t.ms
+  ?`<tr><td class="full"><b>${esc(t.n)}</b>${t.sub?`<small>${esc(t.sub)}</small>`:''}</td><td class="full"><span class="tag">marco</span></td><td></td><td class="n wide" id="s_${t.id}"></td><td></td><td></td></tr>`
+  :`<tr><td class="full"><b>${esc(t.n)}</b><small>${esc(t.sub)}</small></td><td><input type="number" min="1" max="120" class="num w70" id="d_${t.id}" data-k="d" data-t="${t.id}" value="${esc(st.t[t.id].d)}"></td><td><input type="date" id="x_${t.id}" data-k="fix" data-t="${t.id}" value="${esc(st.t[t.id].fix)}"></td><td class="n" id="s_${t.id}"></td><td class="n" id="e_${t.id}"></td><td class="wide"><select id="t_${t.id}" data-k="st" data-t="${t.id}">${ST_ET.map(o=>`<option${o===st.t[t.id].st?' selected':''}>${o}</option>`).join('')}</select></td></tr>`).join('');
+}
+function buildCu(){
+ const row=c=>{const r=String(c.ref||''),lk=/^https?:\/\//.test(r);return `<tr><td class="full"><input id="ci_${c.id}" data-c="${c.id}" data-k="item" value="${esc(c.item)}" aria-label="Item">${c.alt?`<small>${esc(c.alt.replace(/^outras?: /,'Outras cotações: '))}</small>`:''}</td><td><input class="num" inputmode="decimal" id="cp_${c.id}" data-c="${c.id}" data-k="prev" value="${esc(c.prev)}" placeholder="—" aria-label="Previsto"></td><td><input class="num" inputmode="decimal" id="cr_${c.id}" data-c="${c.id}" data-k="real" value="${esc(c.real)}" placeholder="—" aria-label="Real ou cotado"></td><td><select id="cs_${c.id}" data-c="${c.id}" data-k="st" aria-label="Status">${ST_CU.map(o=>`<option${o===c.st?' selected':''}>${o}</option>`).join('')}</select></td><td class="ref">${lk?`<a href="${esc(r)}" target="_blank" rel="noopener">${esc(r.replace(/^https?:\/\/(www\.|loja\.)?/,'').split('/')[0])}</a>`:`<input id="cf_${c.id}" data-c="${c.id}" data-k="ref" value="${esc(r)}" placeholder="fornecedor ou link" aria-label="Referência">`}</td><td class="wide"><button class="del" data-del="${c.id}" aria-label="Remover item">Remover</button></td></tr>`};
+ $('tCu').tBodies[0].innerHTML=GRP.map(g=>{const it=st.c.filter(c=>(c.g||'Outros')===g);return it.length?`<tr class="grp"><td colspan="6" class="full">${esc(g)}</td></tr>`+it.map(row).join(''):''}).join('');
+}
+
+function update(){
+ const r=plan(),rows=TASKS.map(t=>r[t.id]),T0=nextWork(D(st.inicio||'2027-01-18')),end=r.fim.e;
+ const span=Math.round((plus(end,4)-T0)/864e5)+1;
+ const pct=d=>Math.round((d-T0)/864e5)/span*100, wp=(s,e)=>(Math.round((e-s)/864e5)+1)/span*100;
+ $('fWork').textContent=fmt(r.ok.e);$('fEnd').textContent=fmt(end);
+ $('fWeeks').textContent=Math.ceil((Math.round((end-T0)/864e5)+1)/7)+' semanas';
+ let wk='',lines='';
+ for(let d=new Date(T0);d<=plus(end,4);d=plus(d,7)){wk+=`<span class="wk" style="left:${pct(d)}%">${fmt(d)}</span>`;lines+=`<span class="wk" style="left:${pct(d)}%"></span>`}
+ $('g').innerHTML=`<div class="gr gh"><div class="gl"><small>Semana de</small></div><div class="gt">${wk}</div></div>`+rows.map(t=>{
+  const lab=`<div class="gl">${t.stat==='pronto'?'<span class="ok">✓ </span>':''}${esc(t.n)}${t.sub?`<small>${esc(t.sub)}</small>`:''}</div>`;
+  const cls=t.stat==='a fazer'?' todo':t.stat==='em andamento'?' prog':'';
+  const mk=t.ms?`<span class="dia${t.hi?' hi':''}" style="left:${pct(t.s)+50/span}%"></span><span class="dl" style="left:${pct(t.s)+50/span}%">${fmtL(t.s)}</span>`
+   :`<span class="bar${t.fab?' fab':''}${cls}${t.bad?' bad':''}" style="left:${pct(t.s)}%;width:${wp(t.s,t.e)}%;background-color:var(--${t.c})" title="${fmt(t.s)} a ${fmt(t.e)}"></span>`;
+  return `<div class="gr">${lab}<div class="gt">${lines}${mk}</div></div>`}).join('');
+ for(const t of rows){
+  const s=$('s_'+t.id);if(s)s.innerHTML=fmtL(t.s)+(t.bad?'<span class="warn">antes da etapa anterior</span>':'');
+  const e=$('e_'+t.id);if(e)e.textContent=fmtL(t.e);
+ }
+ const ref={s:T0,m:r.med.s,f:r.e1.e};
+ $('pre').innerHTML=PRE.map(p=>`<li><input type="checkbox" id="pr_${p.id}" data-p="${p.id}"${st.pre[p.id]?' checked':''} aria-label="Feito"><b>até ${fmt(plus(ref[p.off],p.d))}</b><span>${esc(p.t)}</span></li>`).join('');
+ let sp=0,sr=0,pg=0;
+ for(const c of st.c){const p=num(c.prev),rv=num(c.real);sp+=p;sr+=rv;if(c.st==='pago')pg+=rv||p}
+ const res=Math.max(0,parseFloat(st.res)||0);
+ $('sPrev').textContent=brl(sp);$('sReal').textContent=brl(sr);$('sPago').textContent='pago: '+brl(pg);
+ $('rPrev').textContent=brl(sp*res/100);$('tPrev').textContent=brl(sp*(1+res/100));$('fCost').textContent=brl(sp*(1+res/100));
+ save();
+}
+
+function boot(){
+ $('inicio').value=st.inicio;$('gap').value=st.gap;$('res').value=st.res;
+ buildEt();buildCu();update();
+}
+document.addEventListener('input',e=>{
+ const x=e.target;
+ if(x.id==='inicio'){if(x.value)st.inicio=x.value}
+ else if(x.id==='gap')st.gap=x.value;
+ else if(x.id==='res')st.res=x.value;
+ else if(x.dataset.t)st.t[x.dataset.t][x.dataset.k]=x.value;
+ else if(x.dataset.c){const c=st.c.find(c=>c.id===x.dataset.c);if(c)c[x.dataset.k]=x.value}
+ else if(x.dataset.p)st.pre[x.dataset.p]=x.checked;
+ else return;
+ update();
+});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('click',e=>{
+ const d=e.target.closest('[data-del]');
+ if(d){st.c=st.c.filter(c=>c.id!==d.dataset.del);buildCu();update()}
+});
+$('bAdd').addEventListener('click',()=>{const id='c'+Date.now();st.c.push({id,g:'Outros',item:'',prev:'',real:'',st:'a cotar',ref:''});buildCu();update();$('ci_'+id).focus()});
+$('bPdf').addEventListener('click',()=>{
+ if(window.self!==window.top)msg('Na prévia o PDF fica bloqueado. No site, o botão abre a impressão: escolha "Salvar como PDF".');
+ try{window.print()}catch(e){}
+});
+$('bExp').addEventListener('click',()=>{
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st,null,1)],{type:'application/json'}));a.download='reforma-cozinha-'+key(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();msg('Backup baixado.')}catch(e){msg('Não foi possível gerar o arquivo aqui.')}
+ if(window.self!==window.top)msg('Na prévia o download fica bloqueado; no site funciona.');
+});
+$('bImp').addEventListener('click',()=>$('fImp').click());
+$('fImp').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const o=JSON.parse(await f.text());if(!o||!o.t||!o.c)throw 0;st=Object.assign(def(),o);boot();msg('Backup carregado.')}catch(err){msg('Arquivo inválido.')}
+ e.target.value='';
+});
+$('bReset').addEventListener('click',e=>{
+ const b=e.currentTarget;
+ if(b.dataset.arm){st=def();boot();b.textContent='Restaurar padrão';delete b.dataset.arm;msg('Valores padrão restaurados.')}
+ else{b.dataset.arm=1;b.textContent='Clique de novo para confirmar';setTimeout(()=>{if(b.dataset.arm){delete b.dataset.arm;b.textContent='Restaurar padrão'}},4000)}
+});
+boot();
+}
+</script>
+</body>
+</html>
